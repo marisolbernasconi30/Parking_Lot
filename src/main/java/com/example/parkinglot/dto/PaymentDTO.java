@@ -1,11 +1,13 @@
 package com.example.parkinglot.dto;
 
+import com.example.parkinglot.entity.Reserve;
+
 public class PaymentDTO {
 
     private Long idPayment;
     private double cost;
-    
     private boolean isPaid = false;
+    private Reserve reserve;
 
     public Long getIdPayment() {
         return idPayment;
@@ -30,4 +32,13 @@ public class PaymentDTO {
     public void setPaid(boolean paid) {
         isPaid = paid;
     }
+
+    public Reserve getReserve() {
+        return reserve;
+    }
+
+    public void setReserve(Reserve reserve) {
+        this.reserve = reserve;
+    }
+    
 }

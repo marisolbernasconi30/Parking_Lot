@@ -1,6 +1,5 @@
 package com.example.parkinglot.entity;
 
-import jakarta.persistence.Entity;
 import jakarta.persistence.*;
 
 @Entity
@@ -15,6 +14,7 @@ public class Payment {
     private Long idPayment;
     private double cost;
     private boolean isPaid = false;
+    private Reserve reserve;
 
     public Long getIdPayment() {
         return idPayment;
@@ -38,5 +38,13 @@ public class Payment {
 
     public void setPaid(boolean paid) {
         isPaid = paid;
+    }
+
+    public Reserve getReserve() {
+        return reserve;
+    }
+
+    public void setReserve(Reserve reserve) {
+        this.reserve = reserve;
     }
 }

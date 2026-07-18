@@ -1,10 +1,18 @@
 package com.example.parkinglot.dto;
 
+import java.time.LocalDateTime;
+import com.example.parkinglot.entity.User;
+import com.example.parkinglot.entity.Parking;
+
+
 public class ReserveDTO {
     
     private Long idReserve;
-    private Long idUser;
-    private Long idParking;
+    private User user;
+    private Parking parking;
+    private LocalDateTime checkIn;
+    private LocalDateTime checkOut;
+    private boolean isActive = true;
     
     public Long getIdReserve() {
         return idReserve;
@@ -14,20 +22,44 @@ public class ReserveDTO {
         this.idReserve = idReserve;
     }
 
-    public Long getIdUser() {
-        return idUser;
+    public User getUser() {
+        return user;
     }
 
-    public void setIdUser(Long idUser) {
-        this.idUser = idUser;
+    public void setUser(User user) {
+        this.user = user;
     }
 
-    public Long getIdParking() {
-        return idParking;
+    public Parking getParking() {
+        return parking;
     }
 
-    public void setIdParking(Long idParking) {
-        this.idParking = idParking;
+    public void setParking(Parking parking) {
+        this.parking = parking;
+    }
+    
+     public LocalDateTime getCheckIn() {
+        return checkIn;
+    }
+
+    public void setCheckIn(LocalDateTime checkIn) {
+        this.checkIn = checkIn;
+    }
+
+    public LocalDateTime getCheckOut() {
+        return checkOut;
+    }
+
+    public void setCheckOut(LocalDateTime checkOut) {
+        this.checkOut = checkOut;
+    }
+
+    public boolean isActive() {
+        return isActive;
+    }
+
+    public void setActive(boolean active) {
+        isActive = active;
     }
     
 }

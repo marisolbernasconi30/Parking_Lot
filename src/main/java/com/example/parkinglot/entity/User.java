@@ -6,8 +6,9 @@ import jakarta.persistence.Table;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 
+
 @Entity
-@Table(name = "payment")
+@Table(name = "users")
 
 public class User {
 

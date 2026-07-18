@@ -1,17 +1,12 @@
 package com.example.parkinglot.dto;
 
-import java.time.LocalDateTime;
-import java.util.List;
-
 
 
 
 public class ParkingDTO {
     
-    private Long idParking;
-    private List<Integer> space;
-    private LocalDateTime checkIn;
-    private LocalDateTime checkOut;
+    private Long idParking; 
+    private Integer spaceNumber;
     private boolean isAvailable = true;
 
     public Long getIdParking(){
@@ -22,12 +17,12 @@ public class ParkingDTO {
         this.idParking = idParking;
     }
 
-    public List<Integer> getSpace(){
-        return space;
+    public Integer getSpaceNumber(){
+        return spaceNumber;
     }
 
-    public void setSpace(List<Integer> space){
-        this.space = space;
+    public void setSpaceNumber(Integer spaceNumber){
+        this.spaceNumber = spaceNumber;
     }
 
     public boolean isAvailable() {
@@ -38,19 +33,5 @@ public class ParkingDTO {
         isAvailable = available;
     }
 
-    public LocalDateTime getCheckIn() {
-        return checkIn;
-    }
-
-    public void setCheckIn(LocalDateTime checkIn) {
-        this.checkIn = checkIn;
-    }
-
-    public LocalDateTime getCheckOut() {
-        return checkOut;
-    }
-
-    public void setCheckOut(LocalDateTime checkOut) {
-        this.checkOut = checkOut;
-    }
+   
 }

@@ -1,13 +1,9 @@
 
 package com.example.parkinglot.controller;
 
-import com.example.parkinglot.dto.ParkingDTO;
-import com.example.parkinglot.entity.Parking;
+
 import com.example.parkinglot.service.ParkingService;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.List;
-
 
 
 @RestController
