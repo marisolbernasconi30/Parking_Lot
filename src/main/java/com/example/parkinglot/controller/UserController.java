@@ -2,6 +2,8 @@ package com.example.parkinglot.controller;
 
 
 import org.springframework.web.bind.annotation.*;
+
+import com.example.parkinglot.dto.UserDTO;
 import com.example.parkinglot.service.UserService;
 
 
@@ -22,6 +24,11 @@ public class UserController {
       //armamos los endpoints
 
       //create a user 
+      @PostMapping("/createUser")
+      public UserDTO createUser(@RequestBody UserDTO userDTO) {
+         
+          return userService.createUser(userDTO);
+      }
 
      
       
