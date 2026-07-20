@@ -61,17 +61,15 @@ public class UserController {
       //update a user
 
       @PutMapping("/update/{idUser}")
-      public String putMethodName(@PathVariable Long idUser, @RequestBody User user) {
-          
+      public User updateTheUser(@PathVariable Long idUser, @RequestBody User user) {
           return userService.updateUser(idUser, user);
       }
      
       //delete a user
 
       @DeleteMapping("/delete/{idUser}")
-      public String deleteUser(@PathVariable Long idUser) {
+      public void deleteUser(@PathVariable Long idUser) {
           userService.deleteUser(idUser);
-          return "User deleted successfully";
       }
 
 }

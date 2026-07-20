@@ -56,14 +56,14 @@ public class UserService {
         return userRepository.findByVehiclePlate(vehiclePlate).orElseThrow(() -> new RuntimeException("VehiclePlate for user not found"));
     }
 
-    public String updateUser(Long idUser, User user) { //  @PutMapping("/update/{idUser}")
+    public User updateUser(Long idUser, User user) { //  @PutMapping("/update/{idUser}")
         User existingUser = userRepository.findById(idUser).orElseThrow(() -> new RuntimeException("User not found"));
         existingUser.setName(user.getName());
         existingUser.setLastname(user.getLastname());
         existingUser.setPhone(user.getPhone());
         existingUser.setVehiclePlate(user.getVehiclePlate());
-        userRepository.save(existingUser);
-        return "User updated successfully";
+        return userRepository.save(existingUser);
+         
     }
 
     public void deleteUser(Long idUser) {
