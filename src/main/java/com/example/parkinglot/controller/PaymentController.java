@@ -49,12 +49,17 @@ public class PaymentController {
       }
 
       //read a payment for isPaid = true;
-        @GetMapping("/allPayments")
-      public List<Payment> listPaymentTrue(@RequestParam boolean isPaid){
+        @GetMapping("/allPayments/{isPaid}/notcovered")
+      public List<Payment> listActivePayment(@PathVariable boolean isPaid){
         return paymentService.listAllPaymentsTrue(isPaid);
       }
 
       //readd a payment for isPaid = false; 
+
+      @GetMapping("/allPayments/{isPaid}/covered")
+      public List<Payment> listPaymentFalse(@PathVariable boolean isPaid){
+        return paymentService.listAllPaymentFalse(isPaid);
+      }
 
 
       //update a payment

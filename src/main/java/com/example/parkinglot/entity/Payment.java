@@ -47,4 +47,38 @@ public class Payment {
     public void setReserve(Reserve reserve) {
         this.reserve = reserve;
     }
+
+    /*
+    
+    @Entity
+@Table(name = "inscripcion")
+public class Inscripcion {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+   @JsonBackReference
+   @ManyToOne
+   @JoinColumn(name = "cliente_id")
+   private Cliente cliente;
+
+
+    @Enumerated(EnumType.STRING)
+    private TipoEntrenamiento tipoEntrenamiento;
+
+    private LocalDate fechaInicio;
+
+    private boolean activa = true;   
+
+    public Inscripcion() {}
+
+    public Inscripcion(Cliente cliente, TipoEntrenamiento tipoEntrenamiento, LocalDate fechaInicio) {
+        this.cliente = cliente;
+        this.tipoEntrenamiento = tipoEntrenamiento;
+        this.fechaInicio = fechaInicio;
+        this.activa = true;
+    }
+    
+    */
 }
