@@ -53,7 +53,36 @@ public class ReserveController {
 
 
       //read a reserve by parking id
+      @GetMapping("/readParkingId/{idParking}")
+      public Reserve getParkingId(@PathVariable Long idParking) {
+          return reserveService.getParkingById(idParking);
+      }
 
+
+      //check if one space of the parking is occupating or not 
+
+      
+      
+      //read a parking by space
+    //wouldn’t it be better just to check if the area is occupied or not? it would be into the Reserve (the idea)
+
+      @GetMapping("/coveredTrue/{isAvailable}") 
+      public Reserve getParkingSpaceTrue(@PathVariable boolean isAvailable) {
+          return reserveService.listAllAvailableTrue(isAvailable);
+      }
+
+
+      //readd a payment for isPaid = false;  this is an example, if is the area is not occupied
+
+
+        @GetMapping("/coveredFalse/{isAvailable}") 
+      public Reserve getParkingSpaceFalse(@PathVariable boolean isAvailable) {
+          return reserveService.listAllAvailableFalse(isAvailable);
+      }
+
+
+      
+      
 
       //update a reserve
 

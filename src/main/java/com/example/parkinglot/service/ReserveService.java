@@ -77,6 +77,23 @@ public class ReserveService {
     }
 
 
+    public Reserve getParkingById(Long idParking) { //@GetMapping("/readParkingId/{idParking}")
+         return reserveRepository.findById(idParking).orElseThrow(() -> new RuntimeException("IdParking for Reserve not found"));
+    }
+
+
+    public Reserve listAllAvailableTrue(boolean isAvailable) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'listAllAvailableTrue'");
+    }
+
+
+    public Reserve listAllAvailableFalse(boolean isAvailable) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'listAllAvailableFalse'");
+    }
+
+
     
     
 }

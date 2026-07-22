@@ -45,7 +45,7 @@ public class ParkingController {
       }
 
     //read a parking by space
-
+    
     @GetMapping("/readSpace/{spaceNumber}")
       public Parking getParkingSpace(@PathVariable Integer spaceNumber) {
           return parkingService.getParkingSpaceNumber(spaceNumber);
