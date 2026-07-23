@@ -17,9 +17,17 @@ public class Parking {
 
 
     private Long idParking; 
-    private Integer spaceNumber;
+    
     private boolean isAvailable = true;
 
+    public Parking(){}
+
+    public Parking(Long idParking, boolean isAvailable){
+        this.idParking = idParking;
+        this.isAvailable = isAvailable;
+    }
+
+    
     public Long getIdParking(){
         return idParking;
     }
@@ -28,13 +36,7 @@ public class Parking {
         this.idParking = idParking;
     }
 
-    public Integer getSpaceNumber(){
-        return spaceNumber;
-    }
-
-    public void setSpaceNumber(Integer spaceNumber){
-        this.spaceNumber = spaceNumber;
-    }
+   
 
     public boolean isAvailable() {
         return isAvailable;

@@ -82,15 +82,13 @@ public class ReserveService {
     }
 
 
-    public Reserve listAllAvailableTrue(boolean isAvailable) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'listAllAvailableTrue'");
+    public Reserve listAllAvailableTrue(boolean isAvailable) { // @GetMapping("/coveredTrue/{isAvailable}") 
+        return reserveRepository.findByisAvailableTrue(isAvailable);
     }
 
 
-    public Reserve listAllAvailableFalse(boolean isAvailable) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'listAllAvailableFalse'");
+    public Reserve listAllAvailableFalse(boolean isAvailable) { // @GetMapping("/coveredFalse/{isAvailable}") 
+        return reserveRepository.findByisAvailableFalse(isAvailable);
     }
 
 

@@ -1,5 +1,7 @@
 package com.example.parkinglot.entity;
 
+
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Table;
@@ -20,6 +22,17 @@ public class User {
     private String lastname;
     private Long phone;
     private String vehiclePlate;
+
+    public User(){}
+
+    public User(Long idUser, String name, String lastname,Long phone, String vehiclePlate  ){
+        this.idUser = idUser;
+        this.name = name;
+        this.lastname = lastname;
+        this.phone =  phone;
+        this.vehiclePlate =  vehiclePlate;
+    }
+
 
     public Long getIdUser() {
         return idUser;

@@ -74,87 +74,22 @@ public PaymentService (PaymentRepository paymentRepository){
 
 
     public List<Payment> listAllPaymentsTrue(boolean isPaid) {
-      return paymentRepository.findByPaymentTrue(isPaid);
+      return paymentRepository.findByPaidTrue(isPaid);
     }
 
-    /*
-    
-    public List<Inscripcion> listarActivasPorTipo(TipoEntrenamiento tipo) {
-        return inscripcionRepository.findByTipoEntrenamientoAndActivaTrue(isPaid);
-    }
-    */
 
     public List<Payment> listAllPaymentFalse(boolean isPaid) {
-        return paymentRepository.findByPaymentFalse(isPaid);
+        return paymentRepository.findByPaidFalse(isPaid);
     }
 
-
-    /*
-     public List<Inscripcion> listarInactivasPorTipo(TipoEntrenamiento tipo) {
-        return inscripcionRepository.findByTipoEntrenamientoAndActivaFalse(tipo);
-    }
-    */
+/*
+TO DO LIST:
+ private double cost; //check how to calculate this
 
 
-    /*
-    
-     // Crear una nueva inscripción
-    public Inscripcion crear(InscripcionDTO dto) {
-
-        // buscar cliente por id
-        Cliente cliente = clienteRepository.findById(dto.getClienteId())
-                .orElseThrow(() -> new RuntimeException("Cliente no encontrado"));
-
-        // crear inscripción
-        Inscripcion inscripcion = new Inscripcion(
-                cliente,
-                dto.getTipoEntrenamiento(),
-                dto.getFechaInicio()
-        );
-
-        // guardar en base de datos
-        return inscripcionRepository.save(inscripcion);
-    }
-
-    public List<Inscripcion> listar() {
-       return inscripcionRepository.findByActivaTrue();
-    }
-
-    //para obtener la lista por id
-    public List<Inscripcion> obtenerInscripcionesCliente(Long clienteId) {
-        return inscripcionRepository.findByClienteId(clienteId);
-    }
-
-//-------------------------------------
-
-    
-
-   
-
-   
-
-//-------------------------------------
 
 
-    //para cancelar la inscripcion
-    public Inscripcion cancelar(Long id) {
-        Inscripcion inscripcion = inscripcionRepository.findById(id) 
-            .orElseThrow(() -> new RuntimeException("Inscripcion no encontrada")); // buscar la inscripción por id
 
-        inscripcion.setActiva(false);// marcar como inactiva
-
-        return inscripcionRepository.save(inscripcion);
-    }
-
-    public List<Inscripcion> listarInscripInac() { //ME DEVUELVE TODAS LAS INSCRIPCIONES INACTIVAS 
-        return inscripcionRepository.findByActivaFalse();
-    }
-      
-    
-    */
-
-   
-
-
+*/
     
 }

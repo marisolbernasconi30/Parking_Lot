@@ -10,7 +10,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.ManyToOne;
 
 @Entity
-@Table(name = "payment")
+@Table(name = "reserve")
 
 public class Reserve {
     
@@ -28,6 +28,17 @@ public class Reserve {
     private LocalDateTime checkIn;
     private LocalDateTime checkOut;
     private boolean isActive = true;
+
+    public Reserve(){}
+
+    public Reserve(Long idReserve, User user, Parking parking,LocalDateTime checkIn, LocalDateTime checkOut, boolean isActive  ){
+        this.idReserve = idReserve;
+        this.user = user;
+        this.parking = parking;
+        this.checkIn =  checkIn;
+        this.checkOut =  checkOut;
+        this.isActive = isActive;
+    }
     
     public Long getIdReserve() {
         return idReserve;

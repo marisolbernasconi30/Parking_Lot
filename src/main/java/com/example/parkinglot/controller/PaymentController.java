@@ -21,12 +21,7 @@ public class PaymentController {
    }
 
       //armamos los endpoints
-/*
-    private Long idPayment;
-    private double cost;
-    private boolean isPaid = false;
-    private Reserve reserve;
-*/
+
       //create a payment
 
       @PostMapping("/createPayment")

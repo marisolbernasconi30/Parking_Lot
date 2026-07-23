@@ -5,8 +5,8 @@ import com.example.parkinglot.entity.Reserve;
 public class PaymentDTO {
 
     private Long idPayment;
-    private double cost;
-    private boolean isPaid = false;
+    private double cost; //check how to calculate this
+    private boolean isPaid = false; //is this ok?
     private Reserve reserve;
 
     public Long getIdPayment() {

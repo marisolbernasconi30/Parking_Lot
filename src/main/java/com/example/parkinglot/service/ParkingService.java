@@ -25,8 +25,7 @@ public class ParkingService {
 
         Parking parking =new Parking();
         parking.setIdParking(parkingDTO.getIdParking());
-        parking.setSpaceNumber(parkingDTO.getSpaceNumber());
-        parking.setAvailable(parkingDTO.isAvailable());    
+       
 
           // Save the parking entity to the database
 
@@ -36,8 +35,7 @@ public class ParkingService {
 
         ParkingDTO savedParkingDTO =new ParkingDTO();
         savedParkingDTO.setIdParking(savedParking.getIdParking());
-        savedParkingDTO.setSpaceNumber(savedParking.getSpaceNumber());
-        savedParkingDTO.setAvailable(savedParking.isAvailable());
+        
 
         return savedParkingDTO;
    
@@ -51,8 +49,8 @@ public class ParkingService {
       
         Parking parkingUpdate = parkingRepository.findById(idParking).orElseThrow(() -> new RuntimeException("User not found"));
         
-       parkingUpdate.setIdParking(parking.getIdParking());
-       parkingUpdate.setSpaceNumber(parking.getSpaceNumber());
+    
+      
        parkingUpdate.setAvailable(parking.isAvailable());
 
         return parkingRepository.save(parkingUpdate);
@@ -67,10 +65,7 @@ public class ParkingService {
          return parkingRepository.findById(idParking).orElseThrow(() -> new RuntimeException("Id for the Parking is not found"));
     }
 
-    public Parking getParkingSpaceNumber(Integer spaceNumber) { //  @GetMapping("/readSpace/{spaceNumber}")
-          return parkingRepository.findBySpaceNumber(spaceNumber).orElseThrow(() -> new RuntimeException("Id for the Parking is not found"));
-
-    }
+   
     
    
     

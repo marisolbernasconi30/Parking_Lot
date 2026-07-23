@@ -1,5 +1,7 @@
 package com.example.parkinglot.entity;
 
+
+
 import jakarta.persistence.*;
 
 @Entity
@@ -14,7 +16,20 @@ public class Payment {
     private Long idPayment;
     private double cost;
     private boolean isPaid = false;
+
+     
+   @OneToOne
     private Reserve reserve;
+
+
+    public Payment(){}
+
+    public Payment(Long idPayment, double cost ,boolean isPaid ){
+        this.idPayment = idPayment;
+        this.cost = cost;
+        this.isPaid = isPaid;
+    }
+
 
     public Long getIdPayment() {
         return idPayment;
@@ -48,37 +63,5 @@ public class Payment {
         this.reserve = reserve;
     }
 
-    /*
-    
-    @Entity
-@Table(name = "inscripcion")
-public class Inscripcion {
-
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
-
-   @JsonBackReference
-   @ManyToOne
-   @JoinColumn(name = "cliente_id")
-   private Cliente cliente;
-
-
-    @Enumerated(EnumType.STRING)
-    private TipoEntrenamiento tipoEntrenamiento;
-
-    private LocalDate fechaInicio;
-
-    private boolean activa = true;   
-
-    public Inscripcion() {}
-
-    public Inscripcion(Cliente cliente, TipoEntrenamiento tipoEntrenamiento, LocalDate fechaInicio) {
-        this.cliente = cliente;
-        this.tipoEntrenamiento = tipoEntrenamiento;
-        this.fechaInicio = fechaInicio;
-        this.activa = true;
-    }
-    
-    */
+   
 }

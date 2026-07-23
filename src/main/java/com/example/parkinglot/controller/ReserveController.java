@@ -11,14 +11,7 @@ import java.util.List;
 
 public class ReserveController {
     
-      /*
-       private Long idReserve;
-    private User user;
-    private Parking parking;
-    private LocalDateTime checkIn;
-    private LocalDateTime checkOut;
-    private boolean isActive = true;
-      */
+
      private final ReserveService reserveService;
 
      //armamos el contructor
@@ -51,19 +44,16 @@ public class ReserveController {
           return reserveService.getReserveById(idReserve);
       }
 
-
       //read a reserve by parking id
       @GetMapping("/readParkingId/{idParking}")
       public Reserve getParkingId(@PathVariable Long idParking) {
           return reserveService.getParkingById(idParking);
       }
 
+//read a parking by space
+     
+//check if one space of the parking is occupating or not 
 
-      //check if one space of the parking is occupating or not 
-
-      
-      
-      //read a parking by space
     //wouldn’t it be better just to check if the area is occupied or not? it would be into the Reserve (the idea)
 
       @GetMapping("/coveredTrue/{isAvailable}") 
@@ -72,17 +62,12 @@ public class ReserveController {
       }
 
 
-      //readd a payment for isPaid = false;  this is an example, if is the area is not occupied
-
+      //read a payment for isPaid = false;  this is an example, if is the area is not occupied
 
         @GetMapping("/coveredFalse/{isAvailable}") 
       public Reserve getParkingSpaceFalse(@PathVariable boolean isAvailable) {
           return reserveService.listAllAvailableFalse(isAvailable);
       }
-
-
-      
-      
 
       //update a reserve
 

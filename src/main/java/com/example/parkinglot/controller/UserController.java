@@ -31,9 +31,7 @@ public class UserController {
          
           return userService.createUser(userDTO);
       }
-
-     
-      
+ 
       //read all users
 
       @GetMapping("/all")
