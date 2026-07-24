@@ -56,18 +56,18 @@ public class ReserveController {
 
     //wouldn’t it be better just to check if the area is occupied or not? it would be into the Reserve (the idea)
 
-      @GetMapping("/coveredTrue/{isAvailable}") 
-      public Reserve getParkingSpaceTrue(@PathVariable boolean isAvailable) {
-          return reserveService.listAllAvailableTrue(isAvailable);
-      }
+     // @GetMapping("/coveredTrue/{isAvailable}") //ESTO HAY QUE ELIMINAR
+     // public Reserve getParkingSpaceTrue(@PathVariable boolean isAvailable) { //ESTO HAY QUE ELIMINAR
+     //     return reserveService.listAllAvailableTrue(isAvailable); //ESTO HAY QUE ELIMINAR
+     // }
 
 
       //read a payment for isPaid = false;  this is an example, if is the area is not occupied
 
-        @GetMapping("/coveredFalse/{isAvailable}") 
-      public Reserve getParkingSpaceFalse(@PathVariable boolean isAvailable) {
-          return reserveService.listAllAvailableFalse(isAvailable);
-      }
+      //  @GetMapping("/coveredFalse/{isAvailable}")  //ESTO HAY QUE ELIMINAR
+      //public Reserve getParkingSpaceFalse(@PathVariable boolean isAvailable) { //ESTO HAY QUE ELIMINAR
+      //    return reserveService.listAllAvailableFalse(isAvailable); //ESTO HAY QUE ELIMINAR
+     // }
 
       //update a reserve
 

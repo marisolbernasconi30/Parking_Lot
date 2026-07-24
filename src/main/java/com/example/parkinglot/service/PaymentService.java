@@ -53,7 +53,7 @@ public PaymentService (PaymentRepository paymentRepository){
 
         Payment paymentUpdate = paymentRepository.findById(idPayment).orElseThrow(() -> new RuntimeException("User not found"));
         
-        paymentUpdate.setIdPayment(payment.getIdPayment());
+        
         paymentUpdate.setCost(payment.getCost());
         paymentUpdate.setPaid(payment.isPaid());
         paymentUpdate.setReserve(payment.getReserve());

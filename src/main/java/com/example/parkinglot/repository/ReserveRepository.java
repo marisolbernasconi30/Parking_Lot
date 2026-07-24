@@ -5,8 +5,8 @@ import com.example.parkinglot.entity.Reserve;
 
 public interface ReserveRepository extends JpaRepository<Reserve, Long> {
 
-    Reserve findByisAvailableTrue(boolean isAvailable);
+  //  Reserve findByisAvailableTrue(boolean isAvailable);//ESTO HAY QUE ELIMINAR
 
-    Reserve findByisAvailableFalse(boolean isAvailable);
+   // Reserve findByisAvailableFalse(boolean isAvailable);//ESTO HAY QUE ELIMINAR
     
 }

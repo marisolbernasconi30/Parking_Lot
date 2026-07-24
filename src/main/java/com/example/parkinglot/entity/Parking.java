@@ -24,7 +24,7 @@ public class Parking {
 
     public Parking(Long idParking, boolean isAvailable){
         this.idParking = idParking;
-        this.isAvailable = isAvailable;
+        this.isAvailable = isAvailable; //ESTO HAY QUE ELIMINAR
     }
 
     
@@ -38,11 +38,11 @@ public class Parking {
 
    
 
-    public boolean isAvailable() {
-        return isAvailable;
+    public boolean isAvailable() { //ESTO HAY QUE ELIMINAR
+        return isAvailable; //ESTO HAY QUE ELIMINAR
     }
 
-    public void setAvailable(boolean available) {
-        isAvailable = available;
-    }
+  //  public void setAvailable(boolean available) { //ESTO HAY QUE ELIMINAR
+   //     isAvailable = available; //ESTO HAY QUE ELIMINAR
+   // }
 }

@@ -54,7 +54,7 @@ public class ReserveService {
        
         Reserve reserveUpdate = reserveRepository.findById(idReserve).orElseThrow(() -> new RuntimeException("User not found"));
          
-        reserveUpdate.setIdReserve(reserve.getIdReserve());
+       
         reserveUpdate.setUser(reserve.getUser());
         reserveUpdate.setParking(reserve.getParking());
         reserveUpdate.setCheckIn(reserve.getCheckIn());
@@ -82,14 +82,14 @@ public class ReserveService {
     }
 
 
-    public Reserve listAllAvailableTrue(boolean isAvailable) { // @GetMapping("/coveredTrue/{isAvailable}") 
-        return reserveRepository.findByisAvailableTrue(isAvailable);
-    }
+    //public Reserve listAllAvailableTrue(boolean isAvailable) { // @GetMapping("/coveredTrue/{isAvailable}") //ESTO HAY QUE ELIMINAR
+       // return reserveRepository.findByisAvailableTrue(isAvailable);//ESTO HAY QUE ELIMINAR
+  //  }
 
 
-    public Reserve listAllAvailableFalse(boolean isAvailable) { // @GetMapping("/coveredFalse/{isAvailable}") 
-        return reserveRepository.findByisAvailableFalse(isAvailable);
-    }
+  //  public Reserve listAllAvailableFalse(boolean isAvailable) { // @GetMapping("/coveredFalse/{isAvailable}") 
+      //  return reserveRepository.findByisAvailableFalse(isAvailable);//ESTO HAY QUE ELIMINAR
+   // }
 
 
     

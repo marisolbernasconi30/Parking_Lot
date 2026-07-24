@@ -53,9 +53,9 @@ public class ParkingController {
 
     //delete a parking
 
-    @DeleteMapping("/delete/{idParking}")
-      public void deleteTheParking (@PathVariable Long idParking) {
-          parkingService.deleteParking(idParking);
-      }
+   // @DeleteMapping("/delete/{idParking}")
+   //   public void deleteTheParking (@PathVariable Long idParking) {
+  //        parkingService.deleteParking(idParking);
+   //   }
     
 }

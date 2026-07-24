@@ -45,21 +45,21 @@ public class ParkingService {
         return parkingRepository.findAll();
     }
 
-    public Parking updateUser(Long idParking, Parking parking) {
+    public Parking updateUser(Long idParking, Parking parking) { //ESTO HAY QUE ELIMINAR
       
         Parking parkingUpdate = parkingRepository.findById(idParking).orElseThrow(() -> new RuntimeException("User not found"));
         
     
       
-       parkingUpdate.setAvailable(parking.isAvailable());
+       //parkingUpdate.setAvailable(parking.isAvailable());//ESTO HAY QUE ELIMINAR
 
-        return parkingRepository.save(parkingUpdate);
+        return parkingRepository.save(parkingUpdate);//ESTO HAY QUE ELIMINAR
     }
 
-    public void deleteParking(Long idParking) {
-        Parking existingParking = parkingRepository.findById(idParking).orElseThrow(() -> new RuntimeException("Parking not found"));
-        parkingRepository.delete(existingParking);
-    }
+  //  public void deleteParking(Long idParking) {
+  //      Parking existingParking = parkingRepository.findById(idParking).orElseThrow(() -> new RuntimeException("Parking not found"));
+   //     parkingRepository.delete(existingParking);
+   // }
 
     public Parking getParkingById(Long idParking) {
          return parkingRepository.findById(idParking).orElseThrow(() -> new RuntimeException("Id for the Parking is not found"));
