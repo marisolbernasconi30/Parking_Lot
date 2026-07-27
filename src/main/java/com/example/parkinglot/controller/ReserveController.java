@@ -32,42 +32,25 @@ public class ReserveController {
      //read all reserves
 
       @GetMapping("/allReserve")
-      public List<Reserve> listReserve (@RequestParam Reserve reserve) {
+      public List<Reserve> listReserve () {
       return reserveService.listAllReserve();
 
       }
 
       //read a reserve by id reserve
 
-      @GetMapping("/readId/{idUser}")
+      @GetMapping("/readId/{idReserve}")//chequear si me da error
       public Reserve getReserveId(@PathVariable Long idReserve) {
           return reserveService.getReserveById(idReserve);
       }
 
       //read a reserve by parking id
-      @GetMapping("/readParkingId/{idParking}")
+      @GetMapping("/readParkingId/{idParking}") //este me da error
       public Reserve getParkingId(@PathVariable Long idParking) {
           return reserveService.getParkingById(idParking);
       }
 
-//read a parking by space
-     
-//check if one space of the parking is occupating or not 
 
-    //wouldn’t it be better just to check if the area is occupied or not? it would be into the Reserve (the idea)
-
-     // @GetMapping("/coveredTrue/{isAvailable}") //ESTO HAY QUE ELIMINAR
-     // public Reserve getParkingSpaceTrue(@PathVariable boolean isAvailable) { //ESTO HAY QUE ELIMINAR
-     //     return reserveService.listAllAvailableTrue(isAvailable); //ESTO HAY QUE ELIMINAR
-     // }
-
-
-      //read a payment for isPaid = false;  this is an example, if is the area is not occupied
-
-      //  @GetMapping("/coveredFalse/{isAvailable}")  //ESTO HAY QUE ELIMINAR
-      //public Reserve getParkingSpaceFalse(@PathVariable boolean isAvailable) { //ESTO HAY QUE ELIMINAR
-      //    return reserveService.listAllAvailableFalse(isAvailable); //ESTO HAY QUE ELIMINAR
-     // }
 
       //update a reserve
 

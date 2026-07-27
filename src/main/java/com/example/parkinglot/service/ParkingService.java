@@ -51,8 +51,7 @@ public class ParkingService {
         
     
       
-       //parkingUpdate.setAvailable(parking.isAvailable());//ESTO HAY QUE ELIMINAR
-
+       
         return parkingRepository.save(parkingUpdate);//ESTO HAY QUE ELIMINAR
     }
 

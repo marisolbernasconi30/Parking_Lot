@@ -33,7 +33,7 @@ public class ParkingController {
     //read all parkings 
 
     @GetMapping("/allParking")
-    public List <Parking> getAllParkings (@RequestParam Parking parking){
+    public List <Parking> getAllParkings (){
         return parkingService.getAllParkings();
     }
 

@@ -1,7 +1,6 @@
 package com.example.parkinglot.service;
 
 import java.util.List;
-
 import org.springframework.stereotype.Service;
 import com.example.parkinglot.entity.User;
 import com.example.parkinglot.repository.UserRepository;
@@ -52,8 +51,8 @@ public class UserService {
         return userRepository.findById(idUser).orElseThrow(() -> new RuntimeException("Id for User not found"));
     }
 
-    public User getUserByVehiclePlate(String vehiclePlate) { //@GetMapping("/readVehiclePlate/{vehiclePlate}")
-        return userRepository.findByVehiclePlate(vehiclePlate).orElseThrow(() -> new RuntimeException("VehiclePlate for user not found"));
+    public List<User> getUserByVehiclePlate(String vehiclePlate) { //@GetMapping("/readVehiclePlate/{vehiclePlate}")
+        return userRepository.findByVehiclePlate(vehiclePlate);
     }
 
     public User updateUser(Long idUser, User user) { //  @PutMapping("/update/{idUser}")

@@ -35,7 +35,7 @@ public class UserController {
       //read all users
 
       @GetMapping("/all")
-      public List<User> getUsers(@RequestParam User user) {
+      public List<User> getUsers() {
           return userService.getAllUsers();
       }
       
@@ -51,7 +51,7 @@ public class UserController {
       //read a user by vehiclePlate
 
       @GetMapping("/readVehiclePlate/{vehiclePlate}")
-      public User getUserByVehiclePlate(@PathVariable String vehiclePlate) {
+      public List<User> getUserByVehiclePlate(@PathVariable String vehiclePlate) {
           return userService.getUserByVehiclePlate(vehiclePlate);
       }
       

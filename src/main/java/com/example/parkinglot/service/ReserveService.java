@@ -78,18 +78,11 @@ public class ReserveService {
 
 
     public Reserve getParkingById(Long idParking) { //@GetMapping("/readParkingId/{idParking}")
-         return reserveRepository.findById(idParking).orElseThrow(() -> new RuntimeException("IdParking for Reserve not found"));
+         return reserveRepository.findByParking_IdParking(idParking).orElseThrow(() -> new RuntimeException("IdParking for Reserve not found"));
     }
 
 
-    //public Reserve listAllAvailableTrue(boolean isAvailable) { // @GetMapping("/coveredTrue/{isAvailable}") //ESTO HAY QUE ELIMINAR
-       // return reserveRepository.findByisAvailableTrue(isAvailable);//ESTO HAY QUE ELIMINAR
-  //  }
-
-
-  //  public Reserve listAllAvailableFalse(boolean isAvailable) { // @GetMapping("/coveredFalse/{isAvailable}") 
-      //  return reserveRepository.findByisAvailableFalse(isAvailable);//ESTO HAY QUE ELIMINAR
-   // }
+    
 
 
     

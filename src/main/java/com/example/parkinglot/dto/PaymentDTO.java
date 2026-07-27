@@ -6,7 +6,7 @@ public class PaymentDTO {
 
     private Long idPayment;
     private double cost; //check how to calculate this
-    private boolean isPaid = false; //is this ok?
+    private boolean isPaid = false; 
     private Reserve reserve;
 
     public Long getIdPayment() {

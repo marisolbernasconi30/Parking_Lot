@@ -32,7 +32,7 @@ public class PaymentController {
       //read a payment 
 
       @GetMapping("/allPayments")
-      public List<Payment> listPayment1(@RequestParam Payment payment){
+      public List<Payment> listPayment1(){
         return paymentService.listAllPayments();
       }
 
