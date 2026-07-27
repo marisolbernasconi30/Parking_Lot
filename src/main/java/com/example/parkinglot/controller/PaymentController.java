@@ -49,7 +49,7 @@ public class PaymentController {
         return paymentService.listAllPaymentsTrue(isPaid);
       }
 
-      //readd a payment for isPaid = false; 
+      //read a payment for isPaid = false; 
 
       @GetMapping("/allPayments/{isPaid}/covered")
       public List<Payment> listPaymentFalse(@PathVariable boolean isPaid){

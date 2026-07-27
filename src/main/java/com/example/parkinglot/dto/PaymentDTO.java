@@ -7,7 +7,7 @@ public class PaymentDTO {
     private Long idPayment;
     private double cost; //check how to calculate this
     private boolean isPaid = false; 
-    private Reserve reserve;
+    private Long idReserve;
 
     public Long getIdPayment() {
         return idPayment;
@@ -33,12 +33,12 @@ public class PaymentDTO {
         isPaid = paid;
     }
 
-    public Reserve getReserve() {
-        return reserve;
+    public Long getIdReserve() {
+        return idReserve;
     }
 
-    public void setReserve(Reserve reserve) {
-        this.reserve = reserve;
+    public void setIdReserve(Long idReserve) {
+        this.idReserve = idReserve;
     }
     
 }
