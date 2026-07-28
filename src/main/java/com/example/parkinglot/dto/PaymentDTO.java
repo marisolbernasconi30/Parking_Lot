@@ -1,6 +1,6 @@
 package com.example.parkinglot.dto;
 
-import com.example.parkinglot.entity.Reserve;
+//import com.example.parkinglot.entity.Reserve;
 
 public class PaymentDTO {
 

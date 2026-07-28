@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 import com.example.parkinglot.repository.PaymentRepository;
+import com.example.parkinglot.repository.ReserveRepository;
 import com.example.parkinglot.dto.PaymentDTO;
 import com.example.parkinglot.entity.Payment;
 import com.example.parkinglot.entity.Reserve;
@@ -16,33 +17,41 @@ import java.time.Duration;
 public class PaymentService {
 
 private final PaymentRepository paymentRepository;
+private final ReserveRepository reserveRepository;
 
-public PaymentService (PaymentRepository paymentRepository){
+public PaymentService (PaymentRepository paymentRepository, ReserveRepository reserveRepository) {
     this.paymentRepository = paymentRepository;
+    this.reserveRepository = reserveRepository;
 }
 
 
-    public PaymentDTO create(PaymentDTO paymentDTO) { //@PostMapping("/createPayment")
+    //@PostMapping("/createPayment")
 
-        // Convert PaymentDTO to Payment entity
-        Payment payment = new Payment();
-        payment.setIdPayment(paymentDTO.getIdPayment());
-        payment.setCost(paymentDTO.getCost());
-        payment.setPaid(paymentDTO.isPaid());
-        payment.setReserve(paymentDTO.getReserve());
+public PaymentDTO create(PaymentDTO paymentDTO) {
 
-        // Save the payment entity to the database
-        Payment savedPayment = paymentRepository.save(payment);
-        
-        // Convert the saved Payment entity back to PaymentDTO
-        PaymentDTO savedPaymentDTO = new PaymentDTO();
-        savedPaymentDTO.setIdPayment(savedPayment.getIdPayment());
-        savedPaymentDTO.setCost(savedPayment.getCost());
-        savedPaymentDTO.setPaid(savedPayment.isPaid());
-        savedPaymentDTO.setReserve(savedPayment.getReserve());
+    Reserve reserve = reserveRepository.findById(paymentDTO.getIdReserve())
+            .orElseThrow(() -> new RuntimeException("Reserve not found"));
 
-        return savedPaymentDTO;
-    }
+    Payment payment = new Payment();
+
+    payment.setReserve(reserve);
+    payment.setCost(calculateCostParking(
+            reserve.getCheckIn(),
+            reserve.getCheckOut()));
+    payment.setPaid(false);
+
+    paymentRepository.save(payment);
+
+    PaymentDTO dto = new PaymentDTO();
+    dto.setIdPayment(payment.getIdPayment());
+    dto.setCost(payment.getCost());
+    dto.setPaid(payment.isPaid());
+    dto.setIdReserve(payment.getReserve().getIdReserve());
+
+    return dto;
+}
+
+    
 
 
     public List<Payment> listAllPayments() { //@GetMapping("/allPayments")
