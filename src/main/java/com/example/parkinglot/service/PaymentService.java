@@ -60,16 +60,16 @@ public PaymentDTO create(PaymentDTO paymentDTO) {
 
 
     public Payment update(Long idPayment, Payment payment) { //@PutMapping("/updatePayment/{idPayment}")
+ 
+    Payment paymentUpdate = paymentRepository.findById(idPayment)
+            .orElseThrow(() -> new RuntimeException("Payment not found"));
 
-        Payment paymentUpdate = paymentRepository.findById(idPayment).orElseThrow(() -> new RuntimeException("User not found"));
-        
-        
-        paymentUpdate.setCost(payment.getCost());
-        paymentUpdate.setPaid(payment.isPaid());
-        paymentUpdate.setReserve(payment.getReserve());
+    paymentUpdate.setPaid(payment.isPaid());
 
-        return paymentRepository.save(paymentUpdate);
+    return paymentRepository.save(paymentUpdate);
     }
+     
+  
 
 
     public void deletePayment(Long idPayment) {
