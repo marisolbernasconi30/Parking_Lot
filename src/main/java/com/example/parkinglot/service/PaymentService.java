@@ -27,7 +27,7 @@ public PaymentService (PaymentRepository paymentRepository, ReserveRepository re
 
     //@PostMapping("/createPayment")
 
-public PaymentDTO create(PaymentDTO paymentDTO) {
+public PaymentDTO create(PaymentDTO paymentDTO) { //SI FUNCIONA
 
     Reserve reserve = reserveRepository.findById(paymentDTO.getIdReserve())
             .orElseThrow(() -> new RuntimeException("Reserve not found"));
@@ -54,12 +54,12 @@ public PaymentDTO create(PaymentDTO paymentDTO) {
     
 
 
-    public List<Payment> listAllPayments() { //@GetMapping("/allPayments")
+    public List<Payment> listAllPayments() { //@GetMapping("/allPayments") //SI FUNCIONA
        return paymentRepository.findAll();
     }
 
 
-    public Payment update(Long idPayment, Payment payment) { //@PutMapping("/updatePayment/{idPayment}")
+    public Payment update(Long idPayment, Payment payment) { //@PutMapping("/updatePayment/{idPayment}") NO FUNCIONA 
  
     Payment paymentUpdate = paymentRepository.findById(idPayment)
             .orElseThrow(() -> new RuntimeException("Payment not found"));
@@ -72,27 +72,27 @@ public PaymentDTO create(PaymentDTO paymentDTO) {
   
 
 
-    public void deletePayment(Long idPayment) {
+    public void deletePayment(Long idPayment) { //eliminar metodo
        Payment existingPayment = paymentRepository.findById(idPayment).orElseThrow(() -> new RuntimeException("Payment not found"));
         paymentRepository.delete(existingPayment);
     }
 
 
-    public Payment getPaymentById(Long idPayment) {
+    public Payment getPaymentById(Long idPayment) { //FUNCIONA
         return paymentRepository.findById(idPayment).orElseThrow(() -> new RuntimeException("Id for the Payment is not found"));
     }
 
 
-    public List<Payment> listAllPaymentsTrue(boolean isPaid) {
-      return paymentRepository.findByPaidTrue(isPaid);
+    public List<Payment> listAllPaymentsTrue(boolean isPaid) { //NO FUNCIONA
+      return paymentRepository.findByIsPaidTrue(isPaid);
     }
 
 
-    public List<Payment> listAllPaymentFalse(boolean isPaid) {
-        return paymentRepository.findByPaidFalse(isPaid);
+    public List<Payment> listAllPaymentFalse(boolean isPaid) { //NO FUNCIONA
+        return paymentRepository.findByIsPaidFalse(isPaid);
     }
 
-    public double calculateCostParking(LocalDateTime checkIn, LocalDateTime checkOut) {
+    public double calculateCostParking(LocalDateTime checkIn, LocalDateTime checkOut) { //SI FUNCIONA
         // 1. Validar que la salida no sea anterior al ingreso
         if (checkOut.isBefore(checkIn)) {
             throw new IllegalArgumentException("La fecha de salida no puede ser menor a la de ingreso.");

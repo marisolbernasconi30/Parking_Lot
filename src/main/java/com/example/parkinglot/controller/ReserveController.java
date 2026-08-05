@@ -54,12 +54,16 @@ public class ReserveController {
 
       //update a reserve
 
-      @PutMapping ("/updateReserve/ {idReserve}")
+      @PutMapping ("/updateReserve/{idReserve}")
       public Reserve updateTheReserve (@PathVariable Long idReserve, @RequestBody Reserve reserve){
             return reserveService.update(idReserve, reserve);
       }
 
-      //delete a reserve
+      //delete a reserve 
+      /*
+      THINGS THAT I CAN DO BETTER: 
+      - LOGICAL DELETE METHOD
+      */
        @DeleteMapping("/delete/{idReserve}")
       public void deleteTheReserve(@PathVariable Long idReserve) {
           reserveService.deleteReserve(idReserve);

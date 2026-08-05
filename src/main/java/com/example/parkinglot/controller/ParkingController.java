@@ -44,18 +44,6 @@ public class ParkingController {
           return parkingService.getParkingById(idParking);
       }
 
-    //update a parking
-
-    @PutMapping("/updateParking/{idParking}")
-    public Parking updateTheParking(@PathVariable Long idParking, @RequestBody Parking parking) {
-          return parkingService.updateUser(idParking, parking);
-      }
-
-    //delete a parking
-
-   // @DeleteMapping("/delete/{idParking}")
-   //   public void deleteTheParking (@PathVariable Long idParking) {
-  //        parkingService.deleteParking(idParking);
-   //   }
+    
     
 }
