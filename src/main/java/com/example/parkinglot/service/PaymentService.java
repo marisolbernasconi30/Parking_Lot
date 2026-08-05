@@ -10,6 +10,8 @@ import com.example.parkinglot.entity.Payment;
 import com.example.parkinglot.entity.Reserve;
 import java.time.LocalDateTime;
 import java.time.Duration;
+//import jakarta.transaction.Transactional;
+
 
 
 @Service
@@ -51,32 +53,119 @@ public PaymentDTO create(PaymentDTO paymentDTO) { //SI FUNCIONA
     return dto;
 }
 
-    
-
-
     public List<Payment> listAllPayments() { //@GetMapping("/allPayments") //SI FUNCIONA
        return paymentRepository.findAll();
     }
 
 
-    public Payment update(Long idPayment, Payment payment) { //@PutMapping("/updatePayment/{idPayment}") NO FUNCIONA 
- 
-    Payment paymentUpdate = paymentRepository.findById(idPayment)
-            .orElseThrow(() -> new RuntimeException("Payment not found"));
+// --------------------------------------------------------
 
-    paymentUpdate.setPaid(payment.isPaid());
+      public PaymentDTO updatePayment(Long idPayment, PaymentDTO dto) { //@PutMapping("/updatePayment/{idPayment}") //THIS METHOD NOT WORK
+        Payment payment = paymentRepository.findById(idPayment)
+                .orElseThrow(() -> new RuntimeException("Payment not found"));
 
-    return paymentRepository.save(paymentUpdate);
+                //actualizar el estado del pago
+        payment.setPaid(dto.isPaid());
+        //guardar los cambios
+        Payment status =paymentRepository.save(payment);
+
+        //actualizar el dto
+        dto.setIdPayment(status.getIdPayment());
+
+        return dto;
     }
-     
-  
+    
 
+/*
+    @Transactional
+    public Cliente darDeBaja(Long id){
 
-    public void deletePayment(Long idPayment) { //eliminar metodo
-       Payment existingPayment = paymentRepository.findById(idPayment).orElseThrow(() -> new RuntimeException("Payment not found"));
-        paymentRepository.delete(existingPayment);
+        Cliente cliente = clienteRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Cliente no encontrado"));
+
+        cliente.setActivo(false);
+
+        List <Inscripcion> inscripciones = inscripcionRepository.findByClienteId(id);
+
+        // Desactivar todas las inscripciones del cliente
+        for (Inscripcion inscripcion : inscripciones) {
+            inscripcion.setActiva(false);
+        
+        }
+
+        inscripcionRepository.saveAll(inscripciones);
+
+        return clienteRepository.save(cliente);
     }
 
+
+
+
+
+   public Cliente actualizar(Long id, Cliente clienteActualizado){
+
+        Cliente cliente = clienteRepository.findById(id)
+            .orElseThrow(() -> new RuntimeException("Cliente no encontrado"));
+
+        cliente.setNombre(clienteActualizado.getNombre());
+        cliente.setApellido(clienteActualizado.getApellido());
+        cliente.setEdad(clienteActualizado.getEdad());
+        cliente.setCelular(clienteActualizado.getCelular());
+        cliente.setDomicilio(clienteActualizado.getDomicilio());
+        cliente.setLesion(clienteActualizado.getLesion());
+
+        return clienteRepository.save(cliente);
+    }
+
+*/
+
+
+/*
+
+public TurnoDTO updateTurno(Long turnoId, TurnoDTO dto) {
+
+    Turno turno = turnoRepository.findById(turnoId)
+            .orElseThrow(() -> new RuntimeException("Turno no encontrado"));
+
+    Especialista especialista = especialistaRepository
+            .findById(dto.getEspecialistaId())
+            .orElseThrow(() -> new RuntimeException("Especialista no encontrado"));
+
+    User user = userRepository
+            .findById(dto.getUserId())
+            .orElseThrow(() -> new RuntimeException("Usuario no encontrado"));
+
+    // Actualizar el turno existente
+    turno.setEspecialista(especialista);
+    turno.setUser(user);
+    turno.setFechaInicial(dto.getFechaInicial());
+    turno.setFechaFinal(dto.getFechaInicial().plusMinutes(30));
+    turno.setActive(dto.isActive());
+
+    // Guardar los cambios
+    Turno guardado = turnoRepository.save(turno);
+
+    // Convertir a DTO
+    TurnoDTO respuesta = new TurnoDTO();
+    respuesta.setTurnoId(guardado.getTurnoId());
+    respuesta.setEspecialistaId(guardado.getEspecialista().getEspecialistaId());
+    respuesta.setUserId(guardado.getUser().getUserId());
+    respuesta.setFechaInicial(guardado.getFechaInicial());
+    respuesta.setFechaFinal(guardado.getFechaFinal());
+    respuesta.setActive(guardado.isActive());
+
+    return respuesta;
+}
+
+
+
+*/
+
+
+
+
+
+// --------------------------------------------------------
 
     public Payment getPaymentById(Long idPayment) { //FUNCIONA
         return paymentRepository.findById(idPayment).orElseThrow(() -> new RuntimeException("Id for the Payment is not found"));

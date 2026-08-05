@@ -5,7 +5,7 @@ package com.example.parkinglot.dto;
 public class PaymentDTO {
 
     private Long idPayment;
-    private double cost; //check how to calculate this
+    private double cost; 
     private boolean isPaid = false; 
     private Long idReserve;
 

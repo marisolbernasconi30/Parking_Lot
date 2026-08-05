@@ -62,10 +62,20 @@ public class ReserveController {
       //delete a reserve 
       /*
       THINGS THAT I CAN DO BETTER: 
-      - LOGICAL DELETE METHOD
+      - LOGICAL DELETE METHOD, check if it work
       */
+     
        @DeleteMapping("/delete/{idReserve}")
-      public void deleteTheReserve(@PathVariable Long idReserve) {
-          reserveService.deleteReserve(idReserve);
+      public boolean deleteTheReserve(@PathVariable Long idReserve) {
+          return reserveService.deleteReserve(idReserve);
       }
+     
+      /*
+      
+      @DeleteMapping("/{id}")
+    public String deleteUser(@PathVariable Long id) {
+        boolean deleted = userService.logicalDelete(id);
+        return deleted ? "User marked as deleted" : "User not found";
+    }
+      */
 }

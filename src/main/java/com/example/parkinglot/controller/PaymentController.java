@@ -57,6 +57,8 @@ public class PaymentController {
       THINGS THAT I CAN DO BETTER: 
       when i use this method in postman, and I don't have any payment in "false", it returns just 200, but 
       it should be a good idea to returnt all the payment with "isPaid" : false
+
+      CHECKEAR SI FUNCIONA
       */
 
       public List<Payment> listPaymentFalse(@PathVariable boolean isPaid){
@@ -80,15 +82,11 @@ public class PaymentController {
 
 
       */
-      public Payment updatePayment (@PathVariable Long idPayment, @RequestBody Payment payment ){
-        return paymentService.update(idPayment, payment);
+      public PaymentDTO updatePayment (@PathVariable Long idPayment, @RequestBody PaymentDTO paymentDTO ){
+        return paymentService.updatePayment(idPayment, paymentDTO);
       } 
 
-      //delete a payment
-      @DeleteMapping("/delete/{idPayment}") //DELETE THIS METHOD
-      public void deleteThePayment(@PathVariable Long idPayment) {
-          paymentService.deletePayment(idPayment);
-      }
+     
 
       
 }

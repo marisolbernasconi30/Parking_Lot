@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import com.example.parkinglot.entity.Reserve;
 import com.example.parkinglot.dto.ReserveDTO;
 import com.example.parkinglot.repository.ReserveRepository;
+import jakarta.transaction.Transactional;
 
 @Service
 
@@ -64,12 +65,27 @@ public class ReserveService {
         return reserveRepository.save(reserveUpdate);
     }
 
-
-    public void deleteReserve(Long idReserve) { //@DeleteMapping("/delete/{idReserve}")
-        Reserve existingReserve = reserveRepository.findById(idReserve).orElseThrow(() -> new RuntimeException("Reserve not found"));
-        reserveRepository.delete(existingReserve);
+@Transactional
+    public boolean deleteReserve(Long idReserve) { //@DeleteMapping("/delete/{idReserve}")
+         return reserveRepository.findById(idReserve).map(reserve -> {
+            reserve.setActive(true);
+            reserveRepository.save(reserve);
+            return true;
+        }).orElse(false);
     }
+/*
 
+
+@Transactional
+    public boolean logicalDelete(Long idReserve) {
+        return reserveRepository.findById(idReserve).map(reserve -> {
+            reserve.setActive(false);
+            reserveRepository.save(reserve);
+            return true;
+        }).orElse(false);
+
+
+*/
 
     public Reserve getReserveById(Long idReserve) {
          return reserveRepository.findById(idReserve).orElseThrow(() -> new RuntimeException("Id for Reserve not found"));
