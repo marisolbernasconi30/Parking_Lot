@@ -53,13 +53,6 @@ public class PaymentController {
 
       @GetMapping("/allPayments/{isPaid}/notcovered")
 
-/*
-      THINGS THAT I CAN DO BETTER: 
-      when i use this method in postman, and I don't have any payment in "false", it returns just 200, but 
-      it should be a good idea to returnt all the payment with "isPaid" : false
-
-      CHECKEAR SI FUNCIONA
-      */
 
       public List<Payment> listPaymentFalse(@PathVariable boolean isPaid){
         return paymentService.listAllPaymentFalse(isPaid);
@@ -70,20 +63,9 @@ public class PaymentController {
       //update a payment
 
       @PutMapping("/updatePayment/{idPayment}")
-      /*
-      THINGS THAT I CAN DO BETTER: 
-      I have to put this on postmant to thest this method: 
-
-      http://localhost:8080/payment/updatePayment/1
-      {
-         "cost": 25.05, THIS IS NOT A GOOD IDEA, check how to correct this
-         "isPaid": true
-      }
-
-
-      */
-      public PaymentDTO updatePayment (@PathVariable Long idPayment, @RequestBody PaymentDTO paymentDTO ){
-        return paymentService.updatePayment(idPayment, paymentDTO);
+      
+      public Payment updatePayment (@PathVariable Long idPayment, @RequestBody PaymentDTO paymentDTO ){
+        return paymentService.updatePayment(idPayment);
       } 
 
      
