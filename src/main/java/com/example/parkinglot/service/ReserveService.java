@@ -5,7 +5,7 @@ import org.springframework.stereotype.Service;
 import com.example.parkinglot.entity.Reserve;
 import com.example.parkinglot.dto.ReserveDTO;
 import com.example.parkinglot.repository.ReserveRepository;
-import jakarta.transaction.Transactional;
+//import jakarta.transaction.Transactional;
 
 @Service
 
@@ -65,27 +65,17 @@ public class ReserveService {
         return reserveRepository.save(reserveUpdate);
     }
 
-@Transactional
-    public boolean deleteReserve(Long idReserve) { //@DeleteMapping("/delete/{idReserve}")
+//it is only a logical delete method, so, it doesn´t returns a Payment isPaid true, just only Reserve isActive false, and i can see this
+    public boolean deleteReserve(Long idReserve) { //@DeleteMapping("/delete/{idReserve}") //FUNCIONA
          return reserveRepository.findById(idReserve).map(reserve -> {
-            reserve.setActive(true);
-            reserveRepository.save(reserve);
-            return true;
-        }).orElse(false);
-    }
-/*
-
-
-@Transactional
-    public boolean logicalDelete(Long idReserve) {
-        return reserveRepository.findById(idReserve).map(reserve -> {
             reserve.setActive(false);
             reserveRepository.save(reserve);
             return true;
         }).orElse(false);
 
+ }
 
-*/
+
 
     public Reserve getReserveById(Long idReserve) {
          return reserveRepository.findById(idReserve).orElseThrow(() -> new RuntimeException("Id for Reserve not found"));
@@ -98,9 +88,13 @@ public class ReserveService {
     }
 
 
-    
+    //crear un metodo que cuando yo creo una reserva:
+    //dos usuarios no pueden tener el mismo parking al msimo tiempo
+    //eliminado logico de una reserva, no de la faz de la tierra HECHO
+    //Cuando elimino una reserva, ya este paga (isActive false, and isPayd true), hay que crear este método
+
+//un error a mejorar: 
+//puedo que el checkin sea despues que el check out y del mismo dia, eso me debe de dar error pero me deja hacerlo (lo que si me da error es el crear un pago)
 
 
-    
-    
 }

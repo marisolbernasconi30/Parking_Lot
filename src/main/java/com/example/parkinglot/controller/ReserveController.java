@@ -65,17 +65,10 @@ public class ReserveController {
       - LOGICAL DELETE METHOD, check if it work
       */
      
-       @DeleteMapping("/delete/{idReserve}")
+       @DeleteMapping("/delete/{idReserve}") //me devuelve un 200, pero me parece  IsActive true
       public boolean deleteTheReserve(@PathVariable Long idReserve) {
           return reserveService.deleteReserve(idReserve);
       }
      
-      /*
       
-      @DeleteMapping("/{id}")
-    public String deleteUser(@PathVariable Long id) {
-        boolean deleted = userService.logicalDelete(id);
-        return deleted ? "User marked as deleted" : "User not found";
-    }
-      */
 }

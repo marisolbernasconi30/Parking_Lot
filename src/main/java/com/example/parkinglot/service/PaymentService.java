@@ -29,7 +29,7 @@ public PaymentService (PaymentRepository paymentRepository, ReserveRepository re
 
     //@PostMapping("/createPayment")
 
-public PaymentDTO create(PaymentDTO paymentDTO) { //SI FUNCIONA
+public PaymentDTO create(PaymentDTO paymentDTO) { 
 
     Reserve reserve = reserveRepository.findById(paymentDTO.getIdReserve())
             .orElseThrow(() -> new RuntimeException("Reserve not found"));
@@ -58,10 +58,8 @@ public PaymentDTO create(PaymentDTO paymentDTO) { //SI FUNCIONA
     }
 
 
-// --------------------------------------------------------
-
     @Transactional
-    public Payment updatePayment(Long idPayment){
+    public Payment updatePayment(Long idPayment){ //este metodo, funciona a la perfeccion. me modifica el estado de : cuando hago un pago (se vuelve true) y la reserva corespondiente a ese pago se vuelve false
 
         Payment payment = paymentRepository.findById(idPayment)
             .orElseThrow(() -> new RuntimeException("Payment not found"));
@@ -78,30 +76,22 @@ public PaymentDTO create(PaymentDTO paymentDTO) { //SI FUNCIONA
         return paymentRepository.save(payment);
     }
 
-    
 
-
-
-
-
-
-// --------------------------------------------------------
-
-    public Payment getPaymentById(Long idPayment) { //FUNCIONA
+    public Payment getPaymentById(Long idPayment) { 
         return paymentRepository.findById(idPayment).orElseThrow(() -> new RuntimeException("Id for the Payment is not found"));
     }
 
 
-    public List<Payment> listAllPaymentsTrue(boolean isPaid) { //NO FUNCIONA
+    public List<Payment> listAllPaymentsTrue(boolean isPaid) { 
       return paymentRepository.findByIsPaidTrue(isPaid);
     }
 
 
-    public List<Payment> listAllPaymentFalse(boolean isPaid) { //NO FUNCIONA
+    public List<Payment> listAllPaymentFalse(boolean isPaid) { 
         return paymentRepository.findByIsPaidFalse(isPaid);
     }
 
-    public double calculateCostParking(LocalDateTime checkIn, LocalDateTime checkOut) { //SI FUNCIONA
+    public double calculateCostParking(LocalDateTime checkIn, LocalDateTime checkOut) { 
         // 1. Validar que la salida no sea anterior al ingreso
         if (checkOut.isBefore(checkIn)) {
             throw new IllegalArgumentException("La fecha de salida no puede ser menor a la de ingreso.");
@@ -119,6 +109,8 @@ public PaymentDTO create(PaymentDTO paymentDTO) { //SI FUNCIONA
 
         // 4. Redondear a 2 decimales para evitar problemas con flotantes
         return Math.round(totalCost * 100.0) / 100.0;
+
+        //crear una validacion para que la fecha de salida no sea menor a la fecha de ingreso
     }
     
 
