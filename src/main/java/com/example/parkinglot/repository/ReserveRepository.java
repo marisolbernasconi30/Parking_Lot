@@ -9,4 +9,6 @@ public interface ReserveRepository extends JpaRepository<Reserve, Long> {
 
    Optional<Reserve> findByParking_IdParking(Long idParking);
    List<Reserve> findByActiveTrue();
+   
+  boolean existsByParkingIdParkingAndActiveTrue(Long idParking);
 }

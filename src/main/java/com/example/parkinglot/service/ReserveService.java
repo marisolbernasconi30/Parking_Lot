@@ -5,6 +5,8 @@ import org.springframework.stereotype.Service;
 import com.example.parkinglot.entity.Reserve;
 import com.example.parkinglot.dto.ReserveDTO;
 import com.example.parkinglot.repository.ReserveRepository;
+import com.example.parkinglot.entity.User;
+import com.example.parkinglot.entity.Parking;
 //import jakarta.transaction.Transactional;
 
 @Service
@@ -13,37 +15,47 @@ import com.example.parkinglot.repository.ReserveRepository;
 public class ReserveService {
 
     private final ReserveRepository reserveRepository;
+    
 
-    public ReserveService(ReserveRepository reserveRepository){
+    public ReserveService(ReserveRepository reserveRepository) {
         this.reserveRepository = reserveRepository;
-    }
-
-
-    public ReserveDTO create(ReserveDTO reserveDTO) { // @PostMapping("/createReserve")
        
-    // Convert PaymentDTO to Payment entity
-        Reserve reserve = new Reserve();
-        reserve.setIdReserve(reserveDTO.getIdReserve());
-        reserve.setUser(reserveDTO.getUser());
-        reserve.setParking(reserveDTO.getParking());
-        reserve.setCheckIn(reserveDTO.getCheckIn());
-        reserve.setCheckOut(reserveDTO.getCheckOut());
-        reserve.setActive(reserveDTO.isActive());
-
-    // Save the payment entity to the database
-        Reserve saveReserve = reserveRepository.save(reserve);
-
-    // Convert the saved Payment entity back to PaymentDTO
-        ReserveDTO reserveSaveDTO = new ReserveDTO();
-        reserveSaveDTO.setIdReserve(saveReserve.getIdReserve());
-        reserveSaveDTO.setUser(saveReserve.getUser());
-        reserveSaveDTO.setParking(saveReserve.getParking());
-        reserveSaveDTO.setCheckIn(saveReserve.getCheckIn());
-        reserveSaveDTO.setCheckOut(saveReserve.getCheckOut());
-        reserveSaveDTO.setActive(saveReserve.isActive());
-
-        return reserveSaveDTO;
     }
+
+
+public ReserveDTO create(ReserveDTO reserveDTO) {
+
+    Parking parking = reserveDTO.getParking();
+    User user = reserveDTO.getUser();
+
+    // Check if this parking is already reserved
+    if (reserveRepository.existsByParkingIdParkingAndActiveTrue(
+            parking.getIdParking())) {
+
+        throw new RuntimeException("This parking is already reserved");
+    }
+
+    Reserve reserve = new Reserve();
+
+    reserve.setParking(parking);
+    reserve.setUser(user);
+    reserve.setCheckIn(reserveDTO.getCheckIn());
+    reserve.setCheckOut(reserveDTO.getCheckOut());
+    reserve.setActive(true);
+
+    reserveRepository.save(reserve);
+
+    ReserveDTO reserveSaveDTO = new ReserveDTO();
+
+    reserveSaveDTO.setIdReserve(reserve.getIdReserve());
+    reserveSaveDTO.setUser(reserve.getUser());
+    reserveSaveDTO.setParking(reserve.getParking());
+    reserveSaveDTO.setCheckIn(reserve.getCheckIn());
+    reserveSaveDTO.setCheckOut(reserve.getCheckOut());
+    reserveSaveDTO.setActive(reserve.isActive());
+
+    return reserveSaveDTO;
+}
 
 
     public List<Reserve> listAllReserve() { //@GetMapping("/allReserve")
