@@ -1,5 +1,6 @@
 package com.example.parkinglot.entity;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 //import jakarta.persistence.GeneratedValue;
 //import jakarta.persistence.GenerationType;
@@ -15,7 +16,7 @@ public class Parking {
     @Id
     //@GeneratedValue(strategy = GenerationType.IDENTITY)
 
-
+    @Column(name = "id_parking")
     private Long idParking; 
     
    

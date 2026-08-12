@@ -29,7 +29,7 @@ public ReserveDTO create(ReserveDTO reserveDTO) {
     User user = reserveDTO.getUser();
 
     // Check if this parking is already reserved
-    if (reserveRepository.existsByParkingIdParkingAndActiveTrue(
+    if (reserveRepository.existsByParkingIdParkingAndIsActiveTrue(
             parking.getIdParking())) {
 
         throw new RuntimeException("This parking is already reserved");

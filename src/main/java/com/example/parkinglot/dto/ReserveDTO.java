@@ -12,6 +12,7 @@ public class ReserveDTO {
     private Parking parking;
     private LocalDateTime checkIn;
     private LocalDateTime checkOut;
+    
     private boolean isActive = true;
     
     public Long getIdReserve() {
@@ -58,8 +59,8 @@ public class ReserveDTO {
         return isActive;
     }
 
-    public void setActive(boolean active) {
-        isActive = active;
+    public void setActive(boolean isActive) {
+        this.isActive = isActive;
     }
     
 }

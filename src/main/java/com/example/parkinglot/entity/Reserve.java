@@ -2,11 +2,13 @@ package com.example.parkinglot.entity;
 
 import java.time.LocalDateTime;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Table;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 
 @Entity
@@ -17,16 +19,30 @@ public class Reserve {
      @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     
+    @Column(name = "id_reserve")
     private Long idReserve;
 
     @ManyToOne
+    // @Column(name = "user_id_user")
+    @JoinColumn(name = "user_id_user")
     private User user;
 
     @ManyToOne
+    // @Column(name = "parking_id_parking")
+    /*
+    ERROR 13228 --- [parkinglot] [           main] o.s.boot.SpringApplication               : Application run failed
+    org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' 
+    defined in class path resource [org/springframework/boot/hibernate/autoconfigure/HibernateJpaConfiguration.class]: 
+    Property 'com.example.parkinglot.entity.Reserve.parking' is a '@ManyToOne' association and may not use '@Column' 
+    to specify column mappings (use '@JoinColumn' instead) */
+    @JoinColumn(name = "parking_id_parking")
     private Parking parking;
 
+    @Column(name = "check_in")
     private LocalDateTime checkIn;
+    @Column(name = "check_out")
     private LocalDateTime checkOut;
+    @Column(name = "is_active")
     private boolean isActive = true;
 
     public Reserve(){}
@@ -84,7 +100,7 @@ public class Reserve {
         return isActive;
     }
 
-    public void setActive(boolean active) {
-        isActive = active;
+    public void setActive(boolean isActive) {
+       this.isActive = isActive;
     }
 }

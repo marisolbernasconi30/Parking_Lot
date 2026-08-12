@@ -8,7 +8,7 @@ import java.util.List;
 public interface ReserveRepository extends JpaRepository<Reserve, Long> {
 
    Optional<Reserve> findByParking_IdParking(Long idParking);
-   List<Reserve> findByActiveTrue();
+   List<Reserve> findByIsActiveTrue();
    
-  boolean existsByParkingIdParkingAndActiveTrue(Long idParking);
+  boolean existsByParkingIdParkingAndIsActiveTrue(Long idParking);
 }
