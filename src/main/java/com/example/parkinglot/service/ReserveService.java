@@ -35,6 +35,20 @@ public ReserveDTO create(ReserveDTO reserveDTO) {
         throw new RuntimeException("This parking is already reserved");
     }
 
+
+
+if (reserveRepository.existsOverlappingReservation(
+        parking.getIdParking(),
+        reserveDTO.getCheckIn(),
+        reserveDTO.getCheckOut())) {
+
+    throw new RuntimeException(
+            "This parking is already reserved during that period.");
+}
+
+
+
+
     Reserve reserve = new Reserve();
 
     reserve.setParking(parking);
