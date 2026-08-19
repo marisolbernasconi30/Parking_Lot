@@ -7,6 +7,21 @@ import java.util.List;
 
 public interface ReserveRepository extends JpaRepository<Reserve, Long> {
 
+@Query("""
+    SELECT COUNT(r) > 0
+    FROM Reserve r
+    WHERE r.parking.idParking = :idParking
+    AND r.active = true
+    AND r.checkIn < :checkOut
+    AND r.checkOut > :checkIn
+    """)
+boolean existsOverlappingReservation(
+        @Param("idParking") Long idParking,
+        @Param("checkIn") LocalDateTime checkIn,
+        @Param("checkOut") LocalDateTime checkOut);
+
+
+
    Optional<Reserve> findByParking_IdParking(Long idParking);
    List<Reserve> findByIsActiveTrue();
    
