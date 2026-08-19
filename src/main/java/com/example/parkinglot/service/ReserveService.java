@@ -23,10 +23,17 @@ public class ReserveService {
     }
 
 
-public ReserveDTO create(ReserveDTO reserveDTO) {
+
+    public ReserveDTO create(ReserveDTO reserveDTO) {
 
     Parking parking = reserveDTO.getParking();
     User user = reserveDTO.getUser();
+
+    // Check if the check-in date is later than the check-out date
+    if (reserveDTO.getCheckIn().isAfter(reserveDTO.getCheckOut())) {
+        throw new RuntimeException(
+                "The check-in date cannot be later than the check-out date.");
+    }
 
     // Check if this parking is already reserved
     if (reserveRepository.existsByParkingIdParkingAndIsActiveTrue(
@@ -34,20 +41,6 @@ public ReserveDTO create(ReserveDTO reserveDTO) {
 
         throw new RuntimeException("This parking is already reserved");
     }
-
-
-
-if (reserveRepository.existsOverlappingReservation(
-        parking.getIdParking(),
-        reserveDTO.getCheckIn(),
-        reserveDTO.getCheckOut())) {
-
-    throw new RuntimeException(
-            "This parking is already reserved during that period.");
-}
-
-
-
 
     Reserve reserve = new Reserve();
 
@@ -70,6 +63,11 @@ if (reserveRepository.existsOverlappingReservation(
 
     return reserveSaveDTO;
 }
+
+
+
+
+
 
 
     public List<Reserve> listAllReserve() { //@GetMapping("/allReserve")
