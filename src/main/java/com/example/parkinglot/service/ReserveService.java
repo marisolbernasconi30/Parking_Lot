@@ -113,12 +113,12 @@ public class ReserveService {
 
 
     //crear un metodo que cuando yo creo una reserva:
-    //dos usuarios no pueden tener el mismo parking al msimo tiempo
+    //dos usuarios no pueden tener el mismo parking al msimo tiempo CHECKEAR SI FUNCIONA
     //eliminado logico de una reserva, no de la faz de la tierra HECHO
     //Cuando elimino una reserva, ya este paga (isActive false, and isPayd true), hay que crear este método
 
 //un error a mejorar: 
-//puedo que el checkin sea despues que el check out y del mismo dia, eso me debe de dar error pero me deja hacerlo (lo que si me da error es el crear un pago)
+//puedo que el checkin sea despues que el check out y del mismo dia, eso me debe de dar error pero me deja hacerlo (lo que si me da error es el crear un pago) CHECKEAR SI FUNCIONA
 
 
 }
