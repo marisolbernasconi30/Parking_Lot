@@ -14,7 +14,7 @@ public interface ReserveRepository extends JpaRepository<Reserve, Long> {
     SELECT COUNT(r) > 0
     FROM Reserve r
     WHERE r.parking.idParking = :idParking
-    AND r.active = true
+    AND r.isActive = true
     AND r.checkIn < :checkOut
     AND r.checkOut > :checkIn
     """)
