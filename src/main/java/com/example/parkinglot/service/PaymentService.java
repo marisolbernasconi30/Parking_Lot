@@ -58,7 +58,7 @@ public PaymentDTO create(PaymentDTO paymentDTO) {
     }
 
 
-    @Transactional
+    @Transactional //mirar este metodo
     public Payment updatePayment(Long idPayment){ //este metodo, funciona a la perfeccion. me modifica el estado de : cuando hago un pago (se vuelve true) y la reserva corespondiente a ese pago se vuelve false
 
         Payment payment = paymentRepository.findById(idPayment)

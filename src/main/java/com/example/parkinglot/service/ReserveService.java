@@ -36,10 +36,10 @@ public class ReserveService {
     }
 
     // Check if this parking is already reserved
-    if (reserveRepository.existsByParkingIdParkingAndIsActiveTrue(
+    if (reserveRepository.existsOverlappingReservation(
             
              parking.getIdParking(),
-            reserveDTO.getCheckIn(),
+            reserveDTO.getCheckIn(), //i add this into the verification, and dont work
             reserveDTO.getCheckOut()
         )) {
        // reserveDTO.setActive(false); //i add this into the verification
@@ -124,6 +124,15 @@ public class ReserveService {
 
 //un error a mejorar: 
 //puedo que el checkin sea despues que el check out y del mismo dia, eso me debe de dar error pero me deja hacerlo (lo que si me da error es el crear un pago)  FUNCIONA
+
+/*
+PROBLEMS THAT I HAVE TO SOLVE:
+
+one idUser, can´t have two reserves 
+
+
+*/
+
 
 
 }
