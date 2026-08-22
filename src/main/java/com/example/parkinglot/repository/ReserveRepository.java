@@ -28,5 +28,5 @@ boolean existsOverlappingReservation(
    Optional<Reserve> findByParking_IdParking(Long idParking);
    List<Reserve> findByIsActiveTrue();
    
-  boolean existsByParkingIdParkingAndIsActiveTrue(Long idParking);
+  boolean existsByParkingIdParkingAndIsActiveTrue(Long idParking, LocalDateTime localDateTime, LocalDateTime localDateTime2);
 }
