@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editar Usuario</title>
+    <link rel="stylesheet" href="./css/global.css"> <!-- tu CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            background-color: #f1f1f1;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-20px);
+            padding: 14px 24px;
+            border-radius: 8px;
+            color: white;
+            font-weight: bold;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.mostrar {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .toast.exito {
+            background-color: #2e7d32;
+        }
+
+        .toast.error {
+            background-color: #c62828;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Aquí se inyectará el navbar -->
+    <div id="navbar"></div>
+
+    <main class="formulario">
+
+
+        <h1>Editar usuario</h1>
+        <br>
+        <h2>Modifique los datos necesarios</h2>
+
+
+        <form id="formEditar">
+            <fieldset>
+                <legend>Editar usuario</legend>
+
+                <div class="campo">
+                    <label for="name">NOMBRE:</label>
+                    <input type="text" id="name" name="name">
+                </div>
+
+                <div class="campo">
+                    <label for="lastname">APELLIDO:</label>
+                    <input type="text" id="lastname" name="lastname">
+                </div>
+
+                <div class="campo">
+                    <label for="phone">phone:</label>
+                    <input type="tel" id="phone" name="phone">
+                </div>
+
+                <div class="campo">
+                    <label for="vehiclePlate">PATENTE:</label>
+                    <input type="text" id="vehiclePlate" name="vehiclePlate">
+                </div>
+
+            </fieldset>
+        </form>
+
+        <button type="button" id="btnGuardar" class="btn-matricular">Guardar cambios</button>
+
+        <!-- Reservas DEL CLIENTE -->
+        <h2>Reserva</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Parking</th>
+                    <th>Check In</th>
+                    <th>Check Out</th>
+                    <th>Estado</th>
+                    <th>Pagos</th>
+                    <th>Acción</th> //ver que hacia 
+                </tr>
+            </thead>
+            <tbody id="fichaReserva"></tbody>
+        </table>
+
+        <!-- FORM DE PAGO (oculto hasta seleccionar una inscripción) -->
+        <div id="fichaFormPago" style="display: none;">
+            <fieldset>
+                <legend>Registrar pago</legend>
+                <div class="campo">
+                    <label for="fichaFechaPago">Fecha:</label> //creo que no es necesario
+                    <input type="date" id="fichaFechaPago">
+                </div>
+                <div class="campo">
+                    <label for="fichaMonto">Monto:</label> //tenia una funcion en el service que calculaba el monto
+                    <input type="number" id="fichaMonto" min="0" step="0.01">
+                </div>
+                
+                <br><br>
+                <button type="button" id="btnConfirmarPagoFicha">Confirmar pago</button>
+            </fieldset>
+        </div>
+
+    </main>
+
+    <div id="toast" class="toast"></div>
+    <script type="module" src="js/editarCliente.js"></script>
+    <script type="module" src="js/config.js"></script>
+    <script>
+        // Cargar el navbar desde navbar.html
+        fetch("navbar.html")
+            .then(res => res.text())
+            .then(data => {
+                document.getElementById("navbar").innerHTML = data;
+            })
+            .catch(err => console.error("Error cargando navbar:", err));
+    </script>
+</body>
+
+</html>

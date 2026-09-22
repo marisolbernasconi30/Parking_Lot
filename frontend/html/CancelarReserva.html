@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cancelar Inscripción</title>
+  <link rel="stylesheet" href="./css/global.css"> <!-- tu CSS -->
+</head>
+<body>
+  
+  <!-- Aquí se inyectará el navbar -->
+  <div id="navbar"></div>
+
+  <h1>Cancelar Inscripción</h1>
+
+
+<main class="formulario">
+
+        <br>
+
+        <h2>Dar de baja inscripción</h2>
+
+        <form id="formBuscar">
+
+            <fieldset>
+
+                <legend>Buscar usuario</legend>
+
+                <div class="campo">
+
+                    <label for="vehiclePlate">PATENTE:</label>
+
+                    <input
+                        type="text"
+                        id="vehiclePlate"
+                        name="vehiclePlate"
+                    >
+
+                </div>
+
+                <button type="submit" class="btn-matricular">
+                    Buscar usuario
+                </button>
+
+            </fieldset>
+
+        </form>
+
+        <!-- Datos del usuario -->
+        <section id="datosUsuario" style="display: none;">
+
+            <h3>Datos del usuario</h3>
+
+            <p>
+                <strong>Nombre:</strong>
+                <span id="nombreUsuario"></span>
+            </p>
+
+            <p>
+                <strong>Apellido:</strong>
+                <span id="apellidoUsuario"></span>
+            </p>
+
+            <p>
+                <strong>phone:</strong>
+                <span id="phoneUsuario"></span>
+            </p>
+
+        </section>
+
+        <!-- Reserva -->
+        <section id="contenedorReserva" style="display: none;">
+
+            <h3>Reserva</h3>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Parking</th>
+                        <th>Check In</th>
+                        <th>Check Out</th>
+                        <th>Estado</th>
+                        <th>Pagos</th>
+                        <th>Acción</th> //ver que hacia 
+                    </tr>
+                </thead>
+
+                <tbody id="tablaReserva">
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+  <script>
+    // Cargar el navbar desde navbar.html
+    fetch("navbar.html")
+      .then(res => res.text())
+      .then(data => {
+        document.getElementById("navbar").innerHTML = data;
+      })
+      .catch(err => console.error("Error cargando navbar:", err));
+  </script>
+
+  <script  type="module" src="./js/darDeBajaInscripcion.js"> </script>
+
+</body>
+</html>
