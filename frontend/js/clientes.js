@@ -35,13 +35,10 @@ function listarClientes() {
 
                 tabla.innerHTML += `
                     <tr>
-                        <td>${usuario.nombre}</td>
-                        <td>${usuario.apellido}</td>
-                        <td>${usuario.dni}</td>
-                        <td>${usuario.fechaNacimiento}</td>
-                        <td>${usuario.celular}</td>
-                        <td>${usuario.domicilio}</td>
-                        <td>${usuario.lesion}</td>
+                        <td>${usuario.name}</td>
+                        <td>${usuario.lastname}</td>
+                        <td>${usuario.phone}</td>
+                        <td>${usuario.vehiclePlate}</td>
                         <td>
                             <button class="btn-editar" data-id="${usuario.id}">
                                 Editar
@@ -60,7 +57,7 @@ function listarClientes() {
 // Obtener clientes inactivos   
 function listarClientesInactivos() {
 
-    fetch(url+"/baja")
+    fetch(url + "/baja")
         .then(response => response.json())
         .then(usuarios => {
 
@@ -74,13 +71,10 @@ function listarClientesInactivos() {
 
                 tabla.innerHTML += `
                             <tr>
-                                <td>${usuario.nombre}</td>
-                                <td>${usuario.apellido}</td>
-                                <td>${usuario.dni}</td>
-                                <td>${usuario.fechaNacimiento}</td>
-                                <td>${usuario.celular}</td>
-                                <td>${usuario.domicilio}</td>
-                                <td>${usuario.lesion}</td>
+                                <td>${usuario.name}</td>
+                                <td>${usuario.lastname}</td>
+                                <td>${usuario.phone}</td>
+                                <td>${usuario.vehiclePlate}</td>
                                 <td>
                                     <button class="btn-editar" data-id="${usuario.id}">
                                         Editar
@@ -101,22 +95,16 @@ function listarClientesInactivos() {
 
 function crearCliente() {
 
-    const nombre = document.getElementById("nombre").value;
-    const apellido = document.getElementById("apellido").value;
-    const fechaNacimiento = document.getElementById("fechaNacimiento").value;
-    const dni = document.getElementById("dni").value;
-    const celular = document.getElementById("celular").value;
-    const domicilio = document.getElementById("domicilio").value;
-    const lesion = document.getElementById("lesion").value;
+    const name = document.getElementById("name").value;
+    const lastname = document.getElementById("lastname").value;
+    const phone = document.getElementById("phone").value;
+    const vehiclePlate = document.getElementById("vehiclePlate").value;
 
     const cliente = {
-        nombre,
-        apellido,
-        fechaNacimiento,
-        dni,
-        celular,
-        domicilio,
-        lesion
+        name,
+        lastname,
+        phone,
+        vehiclePlate
     };
 
     console.log("Voy a enviar:", cliente);

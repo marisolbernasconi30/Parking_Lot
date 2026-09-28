@@ -1,36 +1,36 @@
 import { CLIENTES_URL } from "./config.js";
 
 const form = document.querySelector("form");
-const dniInput = document.getElementById("dni");
+const vehiclePlateInput = document.getElementById("vehiclePlate");
 
 form.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
-    const dni = dniInput.value.trim();
+    const vehiclePlate = vehiclePlateInput.value.trim();
 
-    if (dni === "") {
-        alert("Ingrese un DNI.");
+    if (vehiclePlate === "") {
+        alert("Ingrese una patente.");
         return;
     }
 
     try {
 
-        // 1. Buscar el cliente por DNI
+        // 1. Buscar el cliente por vehiclePlate
         const respuestaCliente = await fetch(
-            `${CLIENTES_URL}/dni/${dni}`
+            `${CLIENTES_URL}/vehiclePlate/${vehiclePlate}`
         );
 
         if (!respuestaCliente.ok) {
-            throw new Error("Cliente no encontrado");
+            throw new Error("Vehículo no encontrado");
         }
 
         const cliente = await respuestaCliente.json();
 
         // 2. Confirmar la baja
         const confirmar = confirm(
-            `¿Está seguro de que desea dar de baja a ${cliente.nombre} ${cliente.apellido}?\n\n` +
-            `También se darán de baja todas sus inscripciones.`
+            `¿Está seguro de que desea dar de baja a ${cliente.name} ${cliente.lastname}?\n\n` +
+            `También se darán de baja todas sus Reservas.`
         );
 
         if (!confirmar) {
@@ -39,7 +39,7 @@ form.addEventListener("submit", async function (event) {
 
         // 3. Dar de baja al cliente
         const respuestaBaja = await fetch(
-            `${CLIENTES_URL}/${cliente.id}/baja`,
+            `${CLIENTES_URL}/${cliente.idUser}/baja`,
             {
                 method: "PUT"
             }
@@ -50,16 +50,16 @@ form.addEventListener("submit", async function (event) {
         }
 
         alert(
-            `El usuario ${cliente.nombre} ${cliente.apellido} ` +
+            `El usuario ${cliente.name} ${cliente.lastname} ` +
             `fue dado de baja correctamente.`
         );
 
         // Limpiar formulario
-        dniInput.value = "";
+        vehiclePlateInput.value = "";
 
     } catch (error) {
 
         console.error(error);
-        alert("No se encontró un usuario con ese DNI.");
+        alert("No se encontró un usuario con esa patente.");
     }
 });

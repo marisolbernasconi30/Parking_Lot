@@ -1,20 +1,20 @@
-import { INSCRIPCIONES_URL } from './config.js';
+import { RESERVA_URL } from './config.js';
 
 let paginaActual = 0;
 const cantidadPorPagina = 10;
 let totalPaginas = 0;
 
 let estadoActual = "activas";
-let modoListado = "paginado";
+let modoListado = "paginado"; //VER ESTA LINEA
 
-async function cargarInscripciones() {
+async function cargarReserves() {
 
     let url;
 
     if (estadoActual === "inactivas") {
-        url = `${INSCRIPCIONES_URL}/inactivas?page=${paginaActual}&size=${cantidadPorPagina}`;
+        url = `${RESERVA_URL}/inactivas?page=${paginaActual}&size=${cantidadPorPagina}`;
     } else {
-        url = `${INSCRIPCIONES_URL}?page=${paginaActual}&size=${cantidadPorPagina}`;
+        url = `${RESERVA_URL}?page=${paginaActual}&size=${cantidadPorPagina}`;
     }
 
     try {
@@ -22,12 +22,12 @@ async function cargarInscripciones() {
         const respuesta = await fetch(url);
 
         if (!respuesta.ok) {
-            throw new Error("Error al obtener las inscripciones");
+            throw new Error("Error al obtener las Reservas");
         }
 
         const datos = await respuesta.json();
         totalPaginas = datos.totalPages;
-        mostrarInscripciones(datos.content);
+        mostrarReserves(datos.content);
         actualizarBotones();
 
     } catch (error) {
@@ -42,7 +42,7 @@ document.getElementById("btnActivas").addEventListener("click", () => {
 
     estadoActual = "activas";
     paginaActual = 0;
-    cargarInscripciones();
+    cargarReserves();
 
 });
 
@@ -51,7 +51,7 @@ document.getElementById("btnActivas").addEventListener("click", () => {
 document.getElementById("btnInactivas").addEventListener("click", () => {
     estadoActual = "inactivas";
     paginaActual = 0;
-    cargarInscripciones();
+    cargarReserves();
 });
 
 // SIGUIENTE
@@ -60,7 +60,7 @@ document.getElementById("siguiente").addEventListener("click", () => {
 
     if (paginaActual < totalPaginas - 1) {
         paginaActual++;
-        cargarInscripciones();
+        cargarReserves();
     }
 });
 
@@ -70,31 +70,31 @@ document.getElementById("anterior").addEventListener("click", () => {
 
     if (paginaActual > 0) {
         paginaActual--;
-        cargarInscripciones();
+        cargarReserves();
     }
 });
 
-// MOSTRAR INSCRIPCIONES
+// MOSTRAR RESERVAS
 
-function mostrarInscripciones(inscripciones) {
+function mostrarReserves(Reserves) {
 
-    const cuerpo = document.getElementById("cuerpoTablaInscripciones");
+    const cuerpo = document.getElementById("cuerpoTablaReserves");
     cuerpo.innerHTML = "";
-    if (inscripciones.length === 0) {
+    if (Reserves.length === 0) {
         cuerpo.innerHTML = `
             <tr>
                 <td colspan="8">
-                    No hay inscripciones para mostrar.
+                    No hay Reservas para mostrar.
                 </td>
             </tr>
         `;
         return;
     }
 
-    inscripciones.forEach(inscripcion => {
+    Reserves.forEach(Reserve => {
 
             const fila = document.createElement("tr");
-    const estado = inscripcion.activa
+    const estado = Reserve.activa
         ? "Activa"
         : "Inactiva";
 
@@ -111,17 +111,17 @@ function mostrarInscripciones(inscripciones) {
     };
 
     const pago = `
-        <span class="badge-estado ${clasesBadge[inscripcion.estadoPago]}">
-            ${etiquetasPago[inscripcion.estadoPago]}
+        <span class="badge-estado ${clasesBadge[Reserve.estadoPago]}">
+            ${etiquetasPago[Reserve.estadoPago]}
         </span>
     `;
         fila.innerHTML = `
-            <td>${inscripcion.nombreCliente}</td>
-            <td>${inscripcion.apellidoCliente}</td>
-            <td>${inscripcion.dni}</td>
-            <td>${inscripcion.tipoEntrenamiento}</td>
-            <td>${inscripcion.fechaInicio}</td>
-            <td>${inscripcion.fechaVencimiento}</td>
+            <td>${Reserve.name}</td>
+            <td>${Reserve.lastname}</td>
+            <td>${Reserve.phone}</td>
+            <td>${Reserve.vehiclePlate}</td>
+            <td>${Reserve.fechaAltaCliente}</td>
+            <td>${Reserve.fechaBajaCliente}</td>
             <td>${estado}</td>
             <td>${pago}</td>
         `;
@@ -151,13 +151,13 @@ const btnAlDia = document.getElementById("btnAlDia");
 async function cargarVencidas() {
     try {
         const respuesta = await fetch(
-            `${INSCRIPCIONES_URL}/vencidas`
+            `${RESERVA_URL}/vencidas`
         );
         if (!respuesta.ok) {
-            throw new Error("Error al obtener inscripciones vencidas");
+            throw new Error("Error al obtener Reserves vencidas");
         }
-        const inscripciones = await respuesta.json();
-        mostrarInscripciones(inscripciones);
+        const Reserves = await respuesta.json();
+        mostrarReserves(Reserves);
         ocultarPaginacion();
     } catch (error) {
         console.error(error);
@@ -167,13 +167,13 @@ async function cargarPorVencer() {
 
     try {
         const respuesta = await fetch(
-            `${INSCRIPCIONES_URL}/por-vencer`
+            `${RESERVA_URL}/por-vencer`
         );
         if (!respuesta.ok) {
-            throw new Error("Error al obtener inscripciones por vencer");
+            throw new Error("Error al obtener Reservas por vencer");
         }
-        const inscripciones = await respuesta.json();
-        mostrarInscripciones(inscripciones);
+        const Reserves = await respuesta.json();
+        mostrarReserves(Reserves);
         ocultarPaginacion();
     } catch (error) {
         console.error(error);
@@ -183,13 +183,13 @@ async function cargarAlDia() {
 
     try {
         const respuesta = await fetch(
-            `${INSCRIPCIONES_URL}/al-dia`
+            `${RESERVA_URL}/al-dia`
         );
         if (!respuesta.ok) {
-            throw new Error("Error al obtener inscripciones al día");
+            throw new Error("Error al obtener Reservas al día");
         }
-        const inscripciones = await respuesta.json();
-        mostrarInscripciones(inscripciones);
+        const Reserves = await respuesta.json();
+        mostrarReserves(Reserves);
         ocultarPaginacion();
     } catch (error) {
         console.error(error);
@@ -207,4 +207,4 @@ function ocultarPaginacion() {
 }
 
 // CARGAR PRIMERA PÁGINA
-cargarInscripciones();
+cargarReserves();

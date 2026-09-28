@@ -1,26 +1,26 @@
-import {  CLIENTES_URL, INSCRIPCIONES_URL} from './config.js';
+import {  CLIENTES_URL, RESERVA_URL} from './config.js';
 
 let clienteActual = null;
 
 // ELEMENTOS
-const dniInput = document.getElementById("dni");
+const vehiclePlateInput = document.getElementById("vehiclePlate");
 const btnBuscar = document.getElementById("btnBuscar");
 const datosCliente = document.getElementById("datosCliente");
-const formularioInscripcion = document.getElementById(  "formularioInscripcion");
-const btnCrearInscripcion = document.getElementById( "btnCrearInscripcion" );
+const formularioReserve = document.getElementById(  "formularioReserve");
+const btnCrearReserve = document.getElementById( "btnCrearReserve" );
 
 // BUSCAR CLIENTE
 
 async function buscarCliente() {
 
-    const dni = dniInput.value.trim();
-    if (dni === "") {
-        alert("Ingrese un DNI");
+    const vehiclePlate = vehiclePlateInput.value.trim();
+    if (vehiclePlate === "") {
+        alert("Ingrese un vehiclePlate");
         return;
     }
     try {
         const response = await fetch(
-            `${CLIENTES_URL}/dni/${dni}`
+            `${CLIENTES_URL}/vehiclePlate/${vehiclePlate}`
         );
 
         if (!response.ok) {
@@ -34,16 +34,16 @@ async function buscarCliente() {
 
         document.getElementById(   "nombreCliente" ).textContent = cliente.nombre;
         document.getElementById( "apellidoCliente" ).textContent = cliente.apellido;
-        document.getElementById(  "dniCliente" ).textContent = cliente.dni;
+        document.getElementById(  "vehiclePlate" ).textContent = cliente.vehiclePlate;
         datosCliente.style.display =  "block";
-        formularioInscripcion.style.display = "block";
+        formularioReserve.style.display = "block";
 
         ponerFechaActual();
 
 
     } catch (error) {
         console.error(error);
-        alert( "No se encontró ningún cliente con ese DNI" );
+        alert( "No se encontró ningún cliente con esa patente" );
     }
 }
 
@@ -57,20 +57,20 @@ function ponerFechaActual() {
     document.getElementById(  "fechaInicio").value =  `${año}-${mes}-${dia}`;
 }
 
-// CREAR INSCRIPCIÓN
+// CREAR Reserva
 
-async function crearInscripcion() {
+async function crearReserve() {
 
     if (!clienteActual) {
         alert("Primero busque un cliente");
         return;
     }
 
-    const tipoEntrenamiento =  document.getElementById(  "tipoEntrenamiento" ).value;
+    const parking =  document.getElementById(  "parking" ).value;
 
     const fechaInicio = document.getElementById( "fechaInicio"  ).value;
-    if (tipoEntrenamiento === "") {
-        alert(  "Seleccione un tipo de entrenamiento" );
+    if (parking === "") {
+        alert(  "Seleccione un parking" );
         return;
     }
 
@@ -80,19 +80,19 @@ async function crearInscripcion() {
         return;
     }
 
-    const inscripcion = {
+    const Reserve = {
         clienteId: clienteActual.id,
-        tipoEntrenamiento:  tipoEntrenamiento,
+        parking:  parking,
         fechaInicio:  fechaInicio
     };
 
-    console.log( "Inscripción que voy a enviar:", inscripcion );
+    console.log( "Reserva que voy a enviar:", Reserve );
 
     try {
 
         const response =
             await fetch(
-                INSCRIPCIONES_URL,
+                RESERVA_URL,
                 {
                     method: "POST",
                     headers: {
@@ -101,31 +101,31 @@ async function crearInscripcion() {
                     },
                     body:
                         JSON.stringify(
-                            inscripcion
+                            Reserve
                         )
                 }
             );
 
         if (!response.ok) {
-            throw new Error(  "Error al crear inscripción"  );
+            throw new Error(  "Error al crear Reserva"  );
         }
 
-        const nuevaInscripcion = await response.json();
-        console.log( "Inscripción creada:", nuevaInscripcion );
+        const nuevaReserve = await response.json();
+        console.log( "Reserva creada:", nuevaReserve );
 
         alert(
-            "Inscripción creada correctamente"
+            "Reserva creada correctamente"
         );
 
         // PREGUNTAR SI QUIERE OTRA
 
         const otra =
-            confirm( "¿Desea crear otra inscripción para este cliente?" );
+            confirm( "¿Desea crear otra Reserva para este cliente?" );
 
         if (otra) {
 
             // Limpiamos solamente el formulario
-            document.getElementById(  "tipoEntrenamiento"  ).value = "";
+            document.getElementById(  "parking"  ).value = "";
             ponerFechaActual();
 
         } else {
@@ -137,7 +137,7 @@ async function crearInscripcion() {
 
     } catch (error) {
         console.error(error);
-        alert(  "No se pudo crear la inscripción" );
+        alert(  "No se pudo crear la Reserva" );
     }
 }
 
@@ -146,14 +146,14 @@ async function crearInscripcion() {
 function limpiarFormulario() {
 
     clienteActual = null;
-    dniInput.value = "";
-    document.getElementById(  "tipoEntrenamiento" ).value = "";
+    vehiclePlateInput.value = "";
+    document.getElementById(  "parking" ).value = "";
     document.getElementById( "fechaInicio" ).value = "";
     datosCliente.style.display = "none";
-    formularioInscripcion.style.display = "none";
+    formularioReserve.style.display = "none";
 }
 
 // EVENTOS
 
 btnBuscar.addEventListener( "click", buscarCliente);
-btnCrearInscripcion.addEventListener( "click", crearInscripcion);
+btnCrearReserve.addEventListener( "click", crearReserve);

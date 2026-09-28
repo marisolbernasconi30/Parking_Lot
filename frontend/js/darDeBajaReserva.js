@@ -1,16 +1,16 @@
-import { CLIENTES_URL, INSCRIPCIONES_URL } from "./config.js";
+import { CLIENTES_URL, ReserveES_URL } from "./config.js";
 
 const formBuscar = document.getElementById("formBuscar");
-const dniInput = document.getElementById("dni");
+const vehiclePlateInput = document.getElementById("vehiclePlate");
 
 const datosUsuario = document.getElementById("datosUsuario");
-const contenedorInscripciones = document.getElementById("contenedorInscripciones");
+const contenedorReservees = document.getElementById("contenedorReservees");
 
 const nombreUsuario = document.getElementById("nombreUsuario");
 const apellidoUsuario = document.getElementById("apellidoUsuario");
-const dniUsuario = document.getElementById("dniUsuario");
+const vehiclePlateUsuario = document.getElementById("vehiclePlateUsuario");
 
-const tablaInscripciones = document.getElementById("tablaInscripciones");
+const tablaReservees = document.getElementById("tablaReservees");
 
 let clienteActual = null;
 
@@ -20,18 +20,18 @@ formBuscar.addEventListener("submit", async function (event) {
 
     event.preventDefault();
 
-    const dni = dniInput.value.trim();
+    const vehiclePlate = vehiclePlateInput.value.trim();
 
-    if (dni === "") {
-        alert("Ingrese un DNI.");
+    if (vehiclePlate === "") {
+        alert("Ingrese un vehiclePlate.");
         return;
     }
 
     try {
 
-        // Buscar cliente por DNI
+        // Buscar cliente por vehiclePlate
         const respuestaCliente = await fetch(
-            `${CLIENTES_URL}/dni/${dni}`
+            `${CLIENTES_URL}/vehiclePlate/${vehiclePlate}`
         );
 
         if (!respuestaCliente.ok) {
@@ -45,90 +45,90 @@ formBuscar.addEventListener("submit", async function (event) {
         // Mostrar datos
         nombreUsuario.textContent = cliente.nombre;
         apellidoUsuario.textContent = cliente.apellido;
-        dniUsuario.textContent = cliente.dni;
+        vehiclePlateUsuario.textContent = cliente.vehiclePlate;
 
         datosUsuario.style.display = "block";
 
-        // Buscar inscripciones
-        await cargarInscripciones(cliente.id);
+        // Buscar Reservees
+        await cargarReservees(cliente.id);
 
     } catch (error) {
 
         console.error(error);
 
         datosUsuario.style.display = "none";
-        contenedorInscripciones.style.display = "none";
+        contenedorReservees.style.display = "none";
 
-        alert("No se encontró ningún usuario con ese DNI.");
+        alert("No se encontró ningún usuario con ese vehiclePlate.");
     }
 });
 
 
-// CARGAR INSCRIPCIONES DEL USUARIO
-async function cargarInscripciones(clienteId) {
+// CARGAR ReserveES DEL USUARIO
+async function cargarReservees(clienteId) {
 
     try {
 
         const respuesta = await fetch(
-            `${INSCRIPCIONES_URL}/cliente/${clienteId}`
+            `${ReserveES_URL}/cliente/${clienteId}`
         );
 
         if (!respuesta.ok) {
-            throw new Error("Error al obtener las inscripciones");
+            throw new Error("Error al obtener las Reservees");
         }
 
-        const inscripciones = await respuesta.json();
+        const Reservees = await respuesta.json();
 
-        mostrarInscripciones(inscripciones);
+        mostrarReservees(Reservees);
 
     } catch (error) {
 
         console.error(error);
-        alert("No se pudieron obtener las inscripciones.");
+        alert("No se pudieron obtener las Reservees.");
     }
 }
 
 
-// MOSTRAR INSCRIPCIONES
-function mostrarInscripciones(inscripciones) {
+// MOSTRAR ReserveES
+function mostrarReservees(Reservees) {
 
-    tablaInscripciones.innerHTML = "";
+    tablaReservees.innerHTML = "";
 
-    if (inscripciones.length === 0) {
+    if (Reservees.length === 0) {
 
-        tablaInscripciones.innerHTML = `
+        tablaReservees.innerHTML = `
             <tr>
                 <td colspan="5">
-                    El usuario no tiene inscripciones.
+                    El usuario no tiene Reservees.
                 </td>
             </tr>
         `;
 
-        contenedorInscripciones.style.display = "block";
+        contenedorReservees.style.display = "block";
 
         return;
     }
 
-    inscripciones.forEach(inscripcion => {
+    Reservees.forEach(Reserve => {
 
         const fila = document.createElement("tr");
 
-        const estado = inscripcion.activa
+        const estado = Reserve.activa
             ? "Activa"
             : "Inactiva";
 
         fila.innerHTML = `
-            <td>${inscripcion.tipoEntrenamiento}</td>
-            <td>${inscripcion.fechaInicio}</td>
-            <td>${inscripcion.fechaVencimiento ?? "-"}</td>
+            <td>${Reserve.tipoEntrenamiento}</td>
+            <td>${Reserve.fechaInicio}</td>
+            <td>${Reserve.fechaVencimiento ?? "-"}</td>
             <td>${estado}</td>
             <td>
                 ${
-                    inscripcion.activa
+                    Reserve.activa
                         ? `
                             <button
                                 class="btn-dar-de-baja"
-                                data-id="${inscripcion.id}">
+                                data-id="${Reserve.id}">
                                 Dar de baja
                             </button>
                           `
@@ -137,17 +137,17 @@ function mostrarInscripciones(inscripciones) {
             </td>
         `;
 
-        tablaInscripciones.appendChild(fila);
+        tablaReservees.appendChild(fila);
     });
-    contenedorInscripciones.style.display = "block";
+    contenedorReservees.style.display = "block";
 }
 
 
-// DAR DE BAJA UNA INSCRIPCIÓN
-async function darDeBajaInscripcion(id) {
+// DAR DE BAJA UNA Reserva
+async function darDeBajaReserve(id) {
 
     const confirmar = confirm(
-        "¿Está seguro de que desea dar de baja esta inscripción?"
+        "¿Está seguro de que desea dar de baja esta Reserva?"
     );
 
     if (!confirmar) {
@@ -157,7 +157,7 @@ async function darDeBajaInscripcion(id) {
     try {
 
         const respuesta = await fetch(
-            `${INSCRIPCIONES_URL}/${id}/cancelar`,
+            `${ReserveES_URL}/${id}/cancelar`,
             {
                 method: "PUT"
             }
@@ -165,18 +165,18 @@ async function darDeBajaInscripcion(id) {
 
         if (!respuesta.ok) {
             throw new Error(
-                "No se pudo dar de baja la inscripción"
+                "No se pudo dar de baja la Reserva"
             );
         }
 
-        alert("Inscripción dada de baja correctamente.");
-        // Volver a cargar las inscripciones
-        await cargarInscripciones(clienteActual.id);
+        alert("Reserva dada de baja correctamente.");
+        // Volver a cargar las Reservees
+        await cargarReservees(clienteActual.id);
 
     } catch (error) {
 
         console.error(error);
-        alert("No se pudo dar de baja la inscripción.");
+        alert("No se pudo dar de baja la Reserva.");
     }
 }
 
@@ -189,7 +189,7 @@ document.addEventListener("click", function (event) {
     ) {
 
         const id = event.target.dataset.id;
-        darDeBajaInscripcion(id);
+        darDeBajaReserve(id);
     }
 
 });

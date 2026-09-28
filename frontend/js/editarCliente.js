@@ -1,8 +1,8 @@
-import { CLIENTES_URL, INSCRIPCIONES_URL, PAGOS_URL } from './config.js';
+import { CLIENTES_URL, ReserveES_URL, PAGOS_URL } from './config.js';
 
 const parametros = new URLSearchParams(window.location.search);
-const idCliente = parametros.get("id");
-let inscripcionSeleccionadaFicha = null;
+const idUser = parametros.get("id");
+let ReserveSeleccionadaFicha = null;
 // ---------------------------------------------
 // TOAST (mismo que en crearCliente)
 // ---------------------------------------------
@@ -22,7 +22,7 @@ function mostrarToast(mensaje, tipo) {
 async function cargarCliente() {
 
     try {
-        const respuesta = await fetch(`${CLIENTES_URL}/${idCliente}`);
+        const respuesta = await fetch(`${CLIENTES_URL}/${idUser}`);
 
         if (!respuesta.ok) {
             throw new Error("Error al obtener el cliente");
@@ -30,14 +30,12 @@ async function cargarCliente() {
 
         const cliente = await respuesta.json();
 
-        document.getElementById("nombre").value = cliente.nombre;
-        document.getElementById("apellido").value = cliente.apellido;
-        document.getElementById("fechaNacimiento").value = cliente.fechaNacimiento;
-        document.getElementById("dni").value = cliente.dni;
-        document.getElementById("celular").value = cliente.celular;
-        document.getElementById("domicilio").value = cliente.domicilio;
-        document.getElementById("lesion").value = cliente.lesion;
-
+        document.getElementById("name").value = cliente.name;
+        document.getElementById("lastname").value = cliente.lastname;
+        document.getElementById("phone").value = cliente.phone;
+        document.getElementById("vehiclePlate").value = cliente.vehiclePlate;
+        document.getElementById("fechaAltaCliente").value = cliente.fechaAltaCliente;
+        document.getElementById("fechaBajaCliente").value = cliente.fechaBajaCliente;
     } catch (error) {
         console.error(error);
         mostrarToast("Error al cargar los datos del cliente", "error");
@@ -50,16 +48,15 @@ async function cargarCliente() {
 function editarCliente() {
 
     const cliente = {
-        nombre: document.getElementById("nombre").value,
-        apellido: document.getElementById("apellido").value,
-        fechaNacimiento: document.getElementById("fechaNacimiento").value,
-        dni: document.getElementById("dni").value,
-        celular: document.getElementById("celular").value,
-        domicilio: document.getElementById("domicilio").value,
-        lesion: document.getElementById("lesion").value
+        name: document.getElementById("name").value,
+        lastname: document.getElementById("lastname").value,
+        phone: document.getElementById("phone").value,
+        vehiclePlate: document.getElementById("vehiclePlate").value,
+        fechaAltaCliente: document.getElementById("fechaAltaCliente").value,
+        fechaBajaCliente: document.getElementById("fechaBajaCliente").value,
     };
 
-    fetch(`${CLIENTES_URL}/${idCliente}`, {
+    fetch(`${CLIENTES_URL}/${idUser}`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json"
@@ -83,16 +80,16 @@ function editarCliente() {
 }
 
 // ---------------------------------------------
-// INSCRIPCIONES DEL CLIENTE
+// ReserveES DEL CLIENTE
 // ---------------------------------------------
-async function cargarInscripcionesFicha() {
+async function cargarReserveesFicha() {
 
     try {
-        const respuesta = await fetch(`${INSCRIPCIONES_URL}/cliente/${idCliente}`);
-        if (!respuesta.ok) throw new Error("Error al obtener inscripciones");
+        const respuesta = await fetch(`${RESERVA_URL}/cliente/${idUser}`);
+        if (!respuesta.ok) throw new Error("Error al obtener Reservees");
 
-        const inscripciones = await respuesta.json();
-        const cuerpo = document.getElementById("fichaInscripciones");
+        const Reserves = await respuesta.json();
+        const cuerpo = document.getElementById("fichaReserves");
         cuerpo.innerHTML = "";
 
         const etiquetasPago = {
@@ -106,24 +103,24 @@ async function cargarInscripcionesFicha() {
             VENCIDA: "badge-vencida"
         };
 
-        inscripciones.forEach(inscripcion => {
+        Reservees.forEach(Reserve => {
 
             const fila = document.createElement("tr");
 
             const badge = `
-                <span class="badge-estado ${clasesBadge[inscripcion.estadoPago]}">
-                    ${etiquetasPago[inscripcion.estadoPago]}
+                <span class="badge-estado ${clasesBadge[Reserve.estadoPago]}">
+                    ${etiquetasPago[Reserve.estadoPago]}
                 </span>
             `;
-            const botonPago = inscripcion.estadoPago === "AL_DIA"
+            const botonPago = Reserve.estadoPago === "AL_DIA"
                 ? `<span>—</span>`
-                : `<button type="button" class="btn-pagar-ficha" data-id="${inscripcion.id}">Pagar</button>`;
+                : `<button type="button" class="btn-pagar-ficha" data-id="${Reserve.id}">Pagar</button>`;
 
             fila.innerHTML = `
-                <td>${inscripcion.tipoEntrenamiento}</td>
-                <td>${inscripcion.fechaVencimiento}</td>
-                <td>${etiquetasPago[inscripcion.estadoPago]}</td>
-                <td><button type="button" class="btn-ver-pagos" data-id="${inscripcion.id}">Ver pagos</button></td>
+                <td>${Reserve.tipoEntrenamiento}</td>
+                <td>${Reserve.fechaVencimiento}</td>
+                <td>${etiquetasPago[Reserve.estadoPago]}</td>
+                <td><button type="button" class="btn-ver-pagos" data-id="${Reserve.id}">Ver pagos</button></td>
                 <td>${botonPago}</td>
             `;
             cuerpo.appendChild(fila);
@@ -131,25 +128,25 @@ async function cargarInscripcionesFicha() {
 
     } catch (error) {
         console.error(error);
-        mostrarToast("No se pudieron obtener las inscripciones", "error");
+        mostrarToast("No se pudieron obtener las Reservees", "error");
     }
 }
 
-document.getElementById("fichaInscripciones").addEventListener("click", async (event) => {
+document.getElementById("fichaReservees").addEventListener("click", async (event) => {
 
     // VER HISTORIAL DE PAGOS
     if (event.target.classList.contains("btn-ver-pagos")) {
 
-        const inscripcionId = event.target.dataset.id;
+        const ReserveId = event.target.dataset.id;
 
         try {
-            const respuesta = await fetch(`${PAGOS_URL}/inscripcion/${inscripcionId}`);
+            const respuesta = await fetch(`${PAGOS_URL}/Reserve/${ReserveId}`);
             if (!respuesta.ok) throw new Error("Error al obtener pagos");
 
             const pagos = await respuesta.json();
 
             if (pagos.length === 0) {
-                alert("Esta inscripción todavía no tiene pagos registrados.");
+                alert("Esta Reserva todavía no tiene pagos registrados.");
                 return;
             }
 
@@ -165,10 +162,10 @@ document.getElementById("fichaInscripciones").addEventListener("click", async (e
         }
     }
 
-    // SELECCIONAR INSCRIPCIÓN PARA PAGAR
+    // SELECCIONAR Reserva PARA PAGAR
     if (event.target.classList.contains("btn-pagar-ficha")) {
 
-        inscripcionSeleccionadaFicha = Number(event.target.dataset.id);
+        ReserveSeleccionadaFicha = Number(event.target.dataset.id);
         document.getElementById("fichaFormPago").style.display = "block";
 
         const hoy = new Date().toISOString().split("T")[0];
@@ -191,7 +188,7 @@ document.getElementById("btnConfirmarPagoFicha").addEventListener("click", async
     }
 
     const pago = {
-        inscripcionId: inscripcionSeleccionadaFicha,
+        ReserveId: ReserveSeleccionadaFicha,
         fechaPago: fechaPago,
         monto: Number(monto),
         metodoPago: metodoSeleccionado.value
@@ -212,7 +209,7 @@ document.getElementById("btnConfirmarPagoFicha").addEventListener("click", async
 
         mostrarToast("Pago registrado correctamente", "exito");
         document.getElementById("fichaFormPago").style.display = "none";
-        cargarInscripcionesFicha();
+        cargarReserveesFicha();
 
     } catch (error) {
         console.error(error);
@@ -227,4 +224,4 @@ document.getElementById("btnConfirmarPagoFicha").addEventListener("click", async
 document.getElementById("btnGuardar").addEventListener("click", editarCliente);
 
 cargarCliente();
-cargarInscripcionesFicha();
+cargarReserveesFicha();

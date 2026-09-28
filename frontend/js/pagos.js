@@ -1,34 +1,34 @@
-import { PAGOS_URL, CLIENTES_URL, INSCRIPCIONES_URL } from './config.js';
+import { PAGOS_URL, CLIENTES_URL, ReserveES_URL } from './config.js';
 
 // VARIABLES
 
 let clienteActual = null;
-let inscripcionSeleccionada = null;
+let ReserveSeleccionada = null;
 
 // ELEMENTOS
-const dniInput = document.getElementById("dni");
+const vehiclePlateInput = document.getElementById("vehiclePlate");
 const btnBuscar = document.getElementById("btnBuscar");
-const tablaInscripciones = document.getElementById("tablaInscripciones");
-const contenedorInscripciones = document.getElementById("contenedorInscripciones");
+const tablaReservees = document.getElementById("tablaReservees");
+const contenedorReservees = document.getElementById("contenedorReservees");
 const datosCliente = document.getElementById("datosCliente");
 const datosPago = document.getElementById("datosPago");
 const btnRegistrarPago = document.getElementById("btnRegistrarPago");
 
-// BUSCAR CLIENTE POR DNI
+// BUSCAR CLIENTE POR vehiclePlate
 
 async function buscarCliente() {
 
-    const dni = dniInput.value.trim();
+    const vehiclePlate = vehiclePlateInput.value.trim();
 
-    if (dni === "") {
-        alert("Ingrese un DNI");
+    if (vehiclePlate === "") {
+        alert("Ingrese un vehiclePlate");
         return;
     }
 
     try {
-        console.log("Buscando cliente con DNI:", dni);
+        console.log("Buscando cliente con vehiclePlate:", vehiclePlate);
         const response = await fetch(
-            `${CLIENTES_URL}/dni/${dni}`
+            `${CLIENTES_URL}/vehiclePlate/${vehiclePlate}`
         );
         if (!response.ok) {
             throw new Error("Cliente no encontrado");
@@ -40,28 +40,28 @@ async function buscarCliente() {
         // Mostramos sus datos
         document.getElementById("nombreCliente").textContent = cliente.nombre;
         document.getElementById("apellidoCliente").textContent = cliente.apellido;
-        document.getElementById("dniCliente").textContent = cliente.dni;
+        document.getElementById("vehiclePlate").textContent = cliente.vehiclePlate;
         datosCliente.style.display = "block";
-        // Buscamos sus inscripciones
-        await cargarInscripciones(cliente.id); //aca hay un problema 
+        // Buscamos sus Reservees
+        await cargarReservees(cliente.id); //aca hay un problema 
     } catch (error) {
         console.error(error);
-        alert("No se encontró ningún usuario con ese DNI");
+        alert("No se encontró ningún usuario con ese vehiclePlate");
     }
 
 }
 
-// CARGAR INSCRIPCIONES
+// CARGAR ReserveES
 
-async function cargarInscripciones(clienteId) {
+async function cargarReservees(clienteId) {
     try {
-        const response = await fetch(`${INSCRIPCIONES_URL}/cliente/${clienteId}`);
-        if (!response.ok) throw new Error("Error al obtener las inscripciones");
-        const inscripciones = await response.json();
-        mostrarInscripciones(inscripciones); // ya no hace falta "inscripcionesConPago"
+        const response = await fetch(`${ReserveES_URL}/cliente/${clienteId}`);
+        if (!response.ok) throw new Error("Error al obtener las Reservees");
+        const Reservees = await response.json();
+        mostrarReservees(Reservees); // ya no hace falta "ReserveesConPago"
     } catch (error) {
         console.error(error);
-        alert("No se pudieron obtener las inscripciones");
+        alert("No se pudieron obtener las Reservees");
     }
 }
 
@@ -77,14 +77,14 @@ const clasesBadge = {
     VENCIDA: "badge-vencida"
 };
 
-// MOSTRAR INSCRIPCIONES
+// MOSTRAR ReserveES
 
-function mostrarInscripciones(inscripciones) {
-    tablaInscripciones.innerHTML = "";
+function mostrarReservees(Reservees) {
+    tablaReservees.innerHTML = "";
 
-    if (inscripciones.length === 0) {
-        tablaInscripciones.innerHTML = `<tr><td colspan="5">El usuario no tiene inscripciones.</td></tr>`;
-        contenedorInscripciones.style.display = "block";
+    if (Reservees.length === 0) {
+        tablaReservees.innerHTML = `<tr><td colspan="5">El usuario no tiene Reservees.</td></tr>`;
+        contenedorReservees.style.display = "block";
         return;
     }
 
@@ -100,31 +100,31 @@ function mostrarInscripciones(inscripciones) {
         VENCIDA: "badge-vencida"
     };
 
-    inscripciones.forEach(inscripcion => {
+    Reservees.forEach(Reserve => {
         const fila = document.createElement("tr");
 
         const estado = `
-            <span class="badge-estado ${clasesBadge[inscripcion.estadoPago]}">
-                ${etiquetas[inscripcion.estadoPago]}
+            <span class="badge-estado ${clasesBadge[Reserve.estadoPago]}">
+                ${etiquetas[Reserve.estadoPago]}
             </span>
         `;
 
-        const boton = inscripcion.estadoPago === "AL_DIA"
+        const boton = Reserve.estadoPago === "AL_DIA"
             ? `<span>YA PAGADA</span>`
-            : `<button type="button" class="btn-seleccionar" data-id="${inscripcion.id}">Seleccionar</button>`;
+            : `<button type="button" class="btn-seleccionar" data-id="${Reserve.id}">Seleccionar</button>`;
 
 
         fila.innerHTML = `
-            <td>${inscripcion.tipoEntrenamiento}</td>
-            <td>${inscripcion.fechaInicio}</td>
-            <td>${inscripcion.fechaBaja ?? "-"}</td>
+            <td>${Reserve.tipoEntrenamiento}</td>
+            <td>${Reserve.fechaInicio}</td>
+            <td>${Reserve.fechaBaja ?? "-"}</td>
             <td>${estado}</td>
             <td>${boton}</td>
         `;
-        tablaInscripciones.appendChild(fila);
+        tablaReservees.appendChild(fila);
     });
 
-    contenedorInscripciones.style.display = "block";
+    contenedorReservees.style.display = "block";
 }
 
 function fechaLocal(fechaString) {
@@ -138,9 +138,9 @@ function fechaLocal(fechaString) {
     );
 }
 
-// SELECCIONAR INSCRIPCIÓN
+// SELECCIONAR Reserva
 
-tablaInscripciones.addEventListener(
+tablaReservees.addEventListener(
     "click",
     function (event) {
 
@@ -150,14 +150,14 @@ tablaInscripciones.addEventListener(
             return;
         }
 
-        const inscripcionId = event.target.dataset.id;
+        const ReserveId = event.target.dataset.id;
 
-        console.log("Inscripción seleccionada:", inscripcionId);
+        console.log("Reserva seleccionada:", ReserveId);
 
         // Guardamos solamente el ID
 
-        inscripcionSeleccionada = Number(inscripcionId);
-        console.log("ID guardado:", inscripcionSeleccionada);
+        ReserveSeleccionada = Number(ReserveId);
+        console.log("ID guardado:", ReserveSeleccionada);
         // Mostrar datos del pago
         datosPago.style.display = "block";
         // Ponemos la fecha actual
@@ -191,10 +191,10 @@ function ponerFechaActual() {
 
 async function registrarPago() {
 
-    // COMPROBAR INSCRIPCIÓN
+    // COMPROBAR Reserva
 
-    if (inscripcionSeleccionada === null) {
-        alert("Seleccione una inscripción");
+    if (ReserveSeleccionada === null) {
+        alert("Seleccione una Reserva");
         return;
     }
 
@@ -229,7 +229,7 @@ async function registrarPago() {
 
     // OBJETO QUE MANDAREMOS AL BACKEND
     const pago = {
-        inscripcionId: inscripcionSeleccionada,
+        ReserveId: ReserveSeleccionada,
         fechaPago: fechaPago,
         monto: Number(monto),
         metodoPago: metodoPago
@@ -255,9 +255,9 @@ async function registrarPago() {
         console.log("Pago registrado:", data);
         alert("Pago registrado correctamente");
         limpiarPago();
-        // recargar inscripciones para reflejar el nuevo estado
+        // recargar Reservees para reflejar el nuevo estado
         if (clienteActual) {
-            await cargarInscripciones(clienteActual.id);
+            await cargarReservees(clienteActual.id);
         }
     } catch (error) {
         console.error("Error:", error);
@@ -269,7 +269,7 @@ async function registrarPago() {
 
 function limpiarPago() {
 
-    inscripcionSeleccionada = null;
+    ReserveSeleccionada = null;
 
     document.getElementById("monto").value = "";
 
