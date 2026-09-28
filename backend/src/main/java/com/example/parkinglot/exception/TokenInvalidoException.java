@@ -1,5 +1,7 @@
 package com.example.parkinglot.exception;
 
-public class TokenInvalidoException {
-    
+public class TokenInvalidoException extends RuntimeException {
+    public TokenInvalidoException(String mensaje) {
+        super(mensaje);
+    }
 }

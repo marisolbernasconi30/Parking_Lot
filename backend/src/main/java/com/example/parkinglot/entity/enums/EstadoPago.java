@@ -1,5 +1,9 @@
 package com.example.parkinglot.entity.enums;
 
-public class EstadoPago {
+public enum EstadoPago {
     
+    AL_DIA,
+    POR_VENCER,
+    VENCIDA
+
 }
