@@ -10,65 +10,66 @@ import java.util.List;
 @RequestMapping("/reserve")
 
 public class ReserveController {
-    
 
-     private final ReserveService reserveService;
+    private final ReserveService reserveService;
 
-     //armamos el contructor
+    // armamos el contructor
 
-    public ReserveController (ReserveService reserveService){
-    this.reserveService = reserveService;
-   }
+    public ReserveController(ReserveService reserveService) {
+        this.reserveService = reserveService;
+    }
 
-      //armamos los endpoints
+    // armamos los endpoints
 
-      //create a reserve 
+    // create a reserve
 
-      @PostMapping("/createReserve")
-      public ReserveDTO createReserve (@RequestBody ReserveDTO reserveDTO){
-            return reserveService.create(reserveDTO);
-      }
+    @PostMapping("/createReserve")
+    public ReserveDTO createReserve(@RequestBody ReserveDTO reserveDTO) {
+        return reserveService.create(reserveDTO);
+    }
 
-     //read all reserves
+    // read all reserves
 
-      @GetMapping("/allReserve")
-      public List<Reserve> listReserve () {
-      return reserveService.listAllReserve();
+    @GetMapping("/allReserve")
+    public List<Reserve> listReserve() {
+        return reserveService.listAllReserve();
 
-      }
+    }
 
-      //read a reserve by id reserve
+    // read a reserve by id reserve
 
-      @GetMapping("/readId/{idReserve}")//chequear si me da error
-      public Reserve getReserveId(@PathVariable Long idReserve) {
-          return reserveService.getReserveById(idReserve);
-      }
+    @GetMapping("/readId/{idReserve}") // chequear si me da error
+    public Reserve getReserveId(@PathVariable Long idReserve) {
+        return reserveService.getReserveById(idReserve);
+    }
 
-      //read a reserve by parking id
-      @GetMapping("/readParkingId/{idParking}") //este me da error
-      public Reserve getParkingId(@PathVariable Long idParking) {
-          return reserveService.getParkingById(idParking);
-      }
+    // read a reserve by parking id
+    @GetMapping("/readParkingId/{idParking}") // este me da error
+    public Reserve getParkingId(@PathVariable Long idParking) {
+        return reserveService.getParkingById(idParking);
+    }
 
+    // update a reserve
 
+    @PutMapping("/updateReserve/{idReserve}")
+    public Reserve updateTheReserve(@PathVariable Long idReserve, @RequestBody Reserve reserve) {
+        return reserveService.update(idReserve, reserve);
+    }
 
-      //update a reserve
+    // delete a reserve
+    /*
+     * THINGS THAT I CAN DO BETTER:
+     * - LOGICAL DELETE METHOD, check if it work
+     */
 
-      @PutMapping ("/updateReserve/{idReserve}")
-      public Reserve updateTheReserve (@PathVariable Long idReserve, @RequestBody Reserve reserve){
-            return reserveService.update(idReserve, reserve);
-      }
+    @DeleteMapping("/delete/{idReserve}") // me devuelve un 200, pero me parece IsActive true
+    public boolean deleteTheReserve(@PathVariable Long idReserve) {
+        return reserveService.deleteReserve(idReserve);
+    }
 
-      //delete a reserve 
-      /*
-      THINGS THAT I CAN DO BETTER: 
-      - LOGICAL DELETE METHOD, check if it work
-      */
-     
-       @DeleteMapping("/delete/{idReserve}") //me devuelve un 200, pero me parece  IsActive true
-      public boolean deleteTheReserve(@PathVariable Long idReserve) {
-          return reserveService.deleteReserve(idReserve);
-      }
-     
-      
+    @GetMapping("/cliente/{idUser}")
+    public List<Reserve> getReservesByCliente(@PathVariable Long idUser) {
+        return reserveService.getReservesByUser(idUser);
+    }
+
 }

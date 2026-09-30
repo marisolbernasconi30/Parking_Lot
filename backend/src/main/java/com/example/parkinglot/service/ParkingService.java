@@ -1,5 +1,6 @@
 package com.example.parkinglot.service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import org.springframework.stereotype.Service;
@@ -52,7 +53,12 @@ public class ParkingService {
     }
 
    
-    
+    public List<Parking> getAvailableParkings(LocalDateTime checkIn, LocalDateTime checkOut) {
+    if (checkIn.isAfter(checkOut)) {
+        throw new RuntimeException("The check-in date cannot be later than the check-out date.");
+    }
+    return parkingRepository.findAvailable(checkIn, checkOut);
+}
    
     
 

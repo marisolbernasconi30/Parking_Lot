@@ -10,23 +10,25 @@ import java.time.LocalDateTime;
 
 public interface ReserveRepository extends JpaRepository<Reserve, Long> {
 
-@Query("""
-    SELECT COUNT(r) > 0
-    FROM Reserve r
-    WHERE r.parking.idParking = :idParking
-    AND r.isActive = true
-    AND r.checkIn < :checkOut
-    AND r.checkOut > :checkIn
-    """)
-boolean existsOverlappingReservation(
-        @Param("idParking") Long idParking,
-        @Param("checkIn") LocalDateTime checkIn,
-        @Param("checkOut") LocalDateTime checkOut);
+        @Query("""
+                        SELECT COUNT(r) > 0
+                        FROM Reserve r
+                        WHERE r.parking.idParking = :idParking
+                        AND r.isActive = true
+                        AND r.checkIn < :checkOut
+                        AND r.checkOut > :checkIn
+                        """)
+        boolean existsOverlappingReservation(
+                        @Param("idParking") Long idParking,
+                        @Param("checkIn") LocalDateTime checkIn,
+                        @Param("checkOut") LocalDateTime checkOut);
 
+        Optional<Reserve> findByParking_IdParking(Long idParking);
 
+        List<Reserve> findByIsActiveTrue();
 
-   Optional<Reserve> findByParking_IdParking(Long idParking);
-   List<Reserve> findByIsActiveTrue();
-   
- 
+        List<Reserve> findByUser_IdUser(Long idUser);
+
+        @Query("SELECT r FROM Reserve r WHERE r.isActive = true AND r.checkIn <= :ahora AND r.checkOut >= :ahora ORDER BY r.checkOut ASC")
+        List<Reserve> findOcupadosAhora(@Param("ahora") LocalDateTime ahora);
 }

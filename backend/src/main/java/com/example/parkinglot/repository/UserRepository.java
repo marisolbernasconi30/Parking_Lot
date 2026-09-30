@@ -6,11 +6,13 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 
 import com.example.parkinglot.entity.User;
+
 import java.util.List;
+import java.util.Optional;
 
 public interface UserRepository extends JpaRepository<User, Long> {
 
-    List<User> findByVehiclePlate(String vehiclePlate);
-//change "otional" to list
-   
+Optional<User> findByVehiclePlate(String vehiclePlate);
+List<User> findByActivoTrue();
+List<User> findByActivoFalse();
 }
