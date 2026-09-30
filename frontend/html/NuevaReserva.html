@@ -1,124 +1,63 @@
 <!DOCTYPE html>
 <html lang="es">
-
+ 
 <head>
-
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Nueva Reserva</title>
-
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="../css/global.css">
 </head>
-
-
+ 
 <body>
-
-      <!-- Aquí se inyectará el navbar -->
-  <div id="navbar"></div>
-
+ 
+    <!-- Aquí se inyectará el navbar -->
+    <div id="navbar"></div>
+ 
     <h1>Nueva Reserva</h1>
-
+ 
     <!-- BUSCAR CLIENTE -->
-
-    <label for="vehiclePlate">
-        PATENTE:
-    </label>
-
+    <label for="vehiclePlate">PATENTE:</label>
     <input type="text" id="vehiclePlate" placeholder="Ingrese PATENTE">
-
-    <button type="button" id="btnBuscar"> Buscar </button>
-
-
+    <button type="button" id="btnBuscar">Buscar</button>
+ 
     <!-- DATOS DEL CLIENTE -->
-
     <div id="datosCliente" style="display:none;">
-
         <h2>Cliente</h2>
-
-        <p>
-            Nombre:
-            <span id="nombreCliente"></span>
-        </p>
-
-        <p>
-            Apellido:
-            <span id="apellidoCliente"></span>
-        </p>
-
-        <p>
-            Patente:
-            <span id="vehiclePlateCliente"></span>
-        </p>
-
+        <p>Nombre: <span id="nombreCliente"></span></p>
+        <p>Apellido: <span id="apellidoCliente"></span></p>
+        <p>Celular: <span id="celularCliente"></span></p>
+        <p>Estado: <span id="estadoCliente"></span></p>
+        <p>Patente: <span id="vehiclePlateCliente"></span></p>
     </div>
-
-
+ 
     <!-- FORMULARIO -->
-
     <div id="formularioReserve" style="display:none;">
-
         <h2>Crear reserva</h2>
-
-        <label for="Parking">  Parking disponibles:  </label> //ver como me puede traer los parking disponibles
-
-
-        <select id="Parking">
-
-            <option value="">
-                Seleccione
-            </option>
-
-
-            //ver como me puede traer los parking disponibles
-
-           <!-- <option value="MUSCULACION">
-                Musculación
-            </option>
-            <option value="CARDIO">
-                Cardio
-            </option>
-            <option value="FUNCIONAL">
-                Funcional
-            </option>
-            <option value="CROSSFIT">
-                Crossfit
-            </option>
-            <option value="YOGA">
-                Yoga
-            </option>
-            <option value="PILATES">
-                Pilates
-            </option> -->
-
+ 
+        <label for="checkIn">Check In (fecha y hora):</label>
+        <input type="datetime-local" id="checkIn">
+ 
+        <br><br>
+ 
+        <label for="checkOut">Check Out (fecha y hora):</label>
+        <input type="datetime-local" id="checkOut">
+ 
+        <br><br>
+ 
+        <label for="parking">Parking disponibles:</label>
+        <select id="parking">
+            <option value="">Seleccione fechas primero</option>
         </select>
-
+ 
         <br><br>
-
-        <label for="checkIn"> Fecha de Check In: </label>
-
-
-        <input type="date" id="checkIn">
-
-        <br><br>
-
-        <button type="button" id="btnCrearReserva"> Crear reserva </button>
-
+ 
+        <button type="button" id="btnCrearReserva">Crear reserva</button>
     </div>
-
-
-    <script type="module" src="js/nuevaReserva.js"> </script>
-    <script>
-        // Cargar el navbar desde navbar.html
-        fetch("navbar.html")
-            .then(res => res.text())
-            .then(data => {
-                document.getElementById("navbar").innerHTML = data;
-            })
-            .catch(err => console.error("Error cargando navbar:", err));
-    </script>
-<script  type="module" src="js/config.js"></script>
-
+ 
+    <script type="module" src="../js/nuevaReserva.js"></script>
+    <script type="module" src="../js/navbar-loader.js"></script>
+ 
 </body>
-
+ 
 </html>

@@ -1,6 +1,6 @@
-import { obtenerRole, cerrarSesion } from './config.js';
+import { obtenerRole, cerrarSesion , apiFetch } from './config.js';
 
-fetch("navbar.html")
+apiFetch("navbar.html")
     .then(res => res.text())
     .then(data => {
         document.getElementById("navbar").innerHTML = data;

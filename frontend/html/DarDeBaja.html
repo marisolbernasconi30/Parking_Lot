@@ -5,7 +5,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Dar de Baja</title>
-  <link rel="stylesheet" href="./css/global.css"> <!-- tu CSS -->
+  <link rel="stylesheet" href="../css/global.css"> 
+   <link rel="stylesheet" href="../css/styles.css">
 </head>
 
 <body>
@@ -36,16 +37,8 @@
 
   </main>
 
-  <script>
-    // Cargar el navbar desde navbar.html
-    fetch("navbar.html")
-      .then(res => res.text())
-      .then(data => {
-        document.getElementById("navbar").innerHTML = data;
-      })
-      .catch(err => console.error("Error cargando navbar:", err));
-  </script>
-  <script type="module" src="./js/darDeBaja.js"></script>
+   <script type="module" src="../js/navbar-loader.js"></script>
+  <script type="module" src="./../js/darDeBaja.js"></script>
 </body>
 
 </html>

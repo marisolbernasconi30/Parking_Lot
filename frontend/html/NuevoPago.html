@@ -6,7 +6,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Nuevo Pago</title>
-    <link rel="stylesheet" href="./css/global.css">
+    <link rel="stylesheet" href="../css/global.css">
+     <link rel="stylesheet" href="../css/styles.css">
 
 </head>
 
@@ -88,7 +89,7 @@
 
                 <div class="campo">
                     <label for="fechaPago">
-                        FECHA DEL PAGO: <!-- creo que no es necesario-->
+                        FECHA DEL PAGO: 
                     </label>
                     <input type="date" id="fechaPago" name="fechaPago" >
                 </div>
@@ -103,7 +104,7 @@
             </fieldset>
 
             <!-- MÉTODO DE PAGO -->
-         <!--    <fieldset>
+            <fieldset>
                 <legend>
                     <b>Seleccione método de pago</b>
                 </legend>
@@ -123,7 +124,7 @@
                     <input  type="radio" name="metodoPago"   value="MERCADOPAGO"   >
                     Mercado Pago
                 </label>
-            </fieldset>-->
+            </fieldset>
 
             <br>
 
@@ -138,28 +139,11 @@
 
     <!-- JAVASCRIPT -->
 
-    <script type="module" src="js/pagos.js"></script>
+    <script type="module" src="../js/pagos.js"></script>
 
     <!-- NAVBAR -->
 
-    <script>
-
-        fetch("navbar.html")
-            .then(res => res.text())
-            .then(data => {
-                document.getElementById("navbar").innerHTML = data;
-
-            })
-
-            .catch(err => {
-                console.error(
-                    "Error cargando navbar:",
-                    err
-                );
-
-            });
-
-    </script>
+<script type="module" src="../js/navbar-loader.js"></script>
 
 </body>
 

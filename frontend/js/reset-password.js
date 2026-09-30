@@ -1,4 +1,4 @@
-import { AUTH_URL } from './config.js';
+import { AUTH_URL , apiFetch } from './config.js';
 
 const token = new URLSearchParams(window.location.search).get("token");
 
@@ -18,7 +18,7 @@ document.getElementById("btnConfirmar").addEventListener("click", async () => {
     }
 
     try {
-        const respuesta = await fetch(`${AUTH_URL}/reset-password`, {
+        const respuesta = await apiFetch(`${AUTH_URL}/reset-password`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ token, newPassword })

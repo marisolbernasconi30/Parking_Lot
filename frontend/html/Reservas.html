@@ -1,148 +1,95 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Editar Usuario</title>
-    <link rel="stylesheet" href="./css/global.css"> <!-- tu CSS -->
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: Arial, sans-serif;
-            min-height: 100vh;
-            display: flex;
-            background-color: #f1f1f1;
-        }
-
-        .toast {
-            position: fixed;
-            top: 20px;
-            left: 50%;
-            transform: translateX(-50%) translateY(-20px);
-            padding: 14px 24px;
-            border-radius: 8px;
-            color: white;
-            font-weight: bold;
-            opacity: 0;
-            pointer-events: none;
-            transition: opacity 0.3s ease, transform 0.3s ease;
-            z-index: 1000;
-        }
-
-        .toast.mostrar {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
-
-        .toast.exito {
-            background-color: #2e7d32;
-        }
-
-        .toast.error {
-            background-color: #c62828;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservas</title>
+<link rel="stylesheet" href="../css/global.css">
+<link rel="stylesheet" href="../css/styles.css">
 </head>
-
 <body>
+  
+  <!-- Aquí se inyectará el navbar -->
+  <div id="navbar"></div>
 
-    <!-- Aquí se inyectará el navbar -->
-    <div id="navbar"></div>
-
-    <main class="formulario">
-
-
-        <h1>Editar usuario</h1>
-        <br>
-        <h2>Modifique los datos necesarios</h2>
+<main class="contenedor-reserva">
+   <h1 id="tituloReserva">Reservas</h1>
 
 
-        <form id="formEditar">
-            <fieldset>
-                <legend>Editar usuario</legend>
+   <div class="botones-estado">
 
-                <div class="campo">
-                    <label for="nombre">NOMBRE:</label>
-                    <input type="text" id="nombre" name="nombre">
-                </div>
+    <button id="btnVencidas">
+        Vencidas
+    </button>
 
-                <div class="campo">
-                    <label for="apellido">APELLIDO:</label>
-                    <input type="text" id="apellido" name="apellido">
-                </div>
+    <button id="btnPorVencer">
+        Por vencer
+    </button>
 
-                <div class="campo">
-                    <label for="phone">CELULAR:</label>
-                    <input type="tel" id="phone" name="phone">
-                </div>
+    <button id="btnAlDia">
+        Al día
+    </button>
 
-                <div class="campo">
-                    <label for="vehiclePlate">PATENTE:</label>
-                    <input type="text" id="vehiclePlate" name="vehiclePlate">
-                </div>
+</div>
+<div class="filtros-reserva">
 
-            </fieldset>
-        </form>
+    <button id="btnActivas">
+        Activas
+    </button>
 
-        <button type="button" id="btnGuardar" class="btn-matricular">Guardar cambios</button>
+    <button id="btnInactivas">
+        Inactivas
+    </button>
 
-        <!-- Reserva DEL CLIENTE -->
-        <h2>Reserva</h2>
-        <table>
-            <thead>
-                <tr>
+</div>
+
+
+        <!-- Tabla -->
+
+<div class="tabla-contenedor">
+
+    <table id="tablaReserva">
+        <thead>
+            <tr>
                     <th>Parking</th>
                     <th>Check In</th>
                     <th>Check Out</th>
                     <th>Estado</th>
                     <th>Pagos</th>
                     <th>Acción</th> //ver que hacia 
-                </tr>
-            </thead>
-            <tbody id="fichaReserva"></tbody>
-        </table>
+            </tr>
+        </thead>
+        <tbody id="cuerpoTablaReserva">
+        </tbody>
 
-        <!-- FORM DE PAGO (oculto hasta seleccionar una Reserva) -->
-        <div id="fichaFormPago" style="display: none;">
-            <fieldset>
-                <legend>Registrar pago</legend>
-                <div class="campo">
-                    <label for="fichaFechaPago">Fecha:</label>  <!-- CHECKEAR SI ES NECESARIO, CREO QUE NO-->
-                    <input type="date" id="fichaFechaPago">
-                </div>
-                <div class="campo">
-                    <label for="fichaMonto">Monto:</label>
-                    <input type="number" id="fichaMonto" min="0" step="0.01">
-                </div>
-             <!--   <label><input type="radio" name="fichaMetodoPago" value="EFECTIVO"> Efectivo</label>
-                <label><input type="radio" name="fichaMetodoPago" value="TRANSFERENCIA"> Transferencia</label>
-                <label><input type="radio" name="fichaMetodoPago" value="TARJETA"> Tarjeta</label>
-                <label><input type="radio" name="fichaMetodoPago" value="MERCADOPAGO"> Mercado Pago</label>  -->
-                <br><br>
-                <button type="button" id="btnConfirmarPagoFicha">Confirmar pago</button>
-            </fieldset>
+    </table>
+
+</div>
+
+ <!-- Paginación -->
+        <div class="paginacion">
+
+            <button id="anterior" type="button">
+                Anterior
+            </button>
+
+            <span id="paginaActual">
+                Página 1
+            </span>
+
+            <button id="siguiente" type="button">
+                Siguiente
+            </button>
+
         </div>
 
     </main>
 
-    <div id="toast" class="toast"></div>
-    <script type="module" src="js/editarCliente.js"></script>
-    <script type="module" src="js/config.js"></script>
-    <script>
-        // Cargar el navbar desde navbar.html
-        fetch("navbar.html")
-            .then(res => res.text())
-            .then(data => {
-                document.getElementById("navbar").innerHTML = data;
-            })
-            .catch(err => console.error("Error cargando navbar:", err));
-    </script>
-</body>
+  <!-- Navbar -->
+<script type="module" src="../js/navbar-loader.js"></script>
 
+  <!-- JavaScript -->
+  <script  type="module" src="../js/config.js"></script>
+  <script  type="module" src="../js/reservas.js"></script>
+</body>
 </html>

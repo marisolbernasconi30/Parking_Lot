@@ -1,8 +1,9 @@
 export const API_URL = "http://localhost:8080";
 
 export const CLIENTES_URL = `${API_URL}/clientes`;
-export const RESERVA_URL = `${API_URL}/reservas`;
+export const RESERVA_URL = `${API_URL}/reserve`;
 export const PAGOS_URL = `${API_URL}/pagos`;
+export const PARKING_URL = `${API_URL}/parking`; 
 export const ESTADISTICAS_URL = `${API_URL}/estadisticas`;
 export const USUARIOS_URL = `${API_URL}/usuarios`;
 export const AUTH_URL = `${API_URL}/auth`;
@@ -34,7 +35,7 @@ export function protegerPagina() {
 }
 
 // ---------------------------------------------
-// FETCH CON TOKEN (usar esto en vez de fetch() para llamar a la API)
+// apiFetch CON TOKEN (usar esto en vez de apiFetch() para llamar a la API)
 // ---------------------------------------------
 
 export async function apiFetch(url, options = {}) {
@@ -46,7 +47,7 @@ export async function apiFetch(url, options = {}) {
         "Authorization": `Bearer ${token}`
     };
 
-    const respuesta = await fetch(url, { ...options, headers });
+    const respuesta = await window.fetch(url, { ...options, headers });
 
     if (respuesta.status === 401 || respuesta.status === 403) {
         // Token vencido, inválido, o sin permiso -> lo mandamos al login

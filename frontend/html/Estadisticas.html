@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estadísticas</title>
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+    <div id="navbar"></div>
+
+    <main class="formulario">
+
+        <h1>Estadísticas</h1>
+
+        <br>
+
+        <!-- TARJETAS RESUMEN -->
+        <div class="tarjetas-resumen">
+
+            <div class="tarjeta">
+                <span class="tarjeta-icono icono-azul">🅿️</span>
+                <span class="tarjeta-numero" id="porcentajeOcupacion">—</span>
+                <span class="tarjeta-etiqueta" id="detalleOcupacion">Ocupación de hoy</span>
+            </div>
+
+            <div class="tarjeta">
+                <span class="tarjeta-icono icono-alerta">⏳</span>
+                <span class="tarjeta-numero" id="cantidadPendientes">—</span>
+                <span class="tarjeta-etiqueta">Reservas con pago pendiente</span>
+            </div>
+
+            <div class="tarjeta">
+                <span class="tarjeta-icono icono-verde">💰</span>
+                <span class="tarjeta-numero" id="ingresoProyectado">—</span>
+                <span class="tarjeta-etiqueta" id="detalleIngreso">Ingreso proyectado del mes</span>
+            </div>
+
+        </div>
+
+        <br>
+
+        <!-- PARKINGS OCUPADOS -->
+        <div class="tarjeta-detalle">
+            <h2>Parkings ocupados ahora</h2>
+            <p style="font-size: 0.9em; color: #666;">Ordenados por el que se desocupa primero</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Parking</th>
+                        <th>Cliente</th>
+                        <th>Check In</th>
+                        <th>Check Out</th>
+                        <th>Pago</th>
+                        <th>Monto</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaOcupados">
+                    <tr><td colspan="6">Cargando...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <br>
+
+        <!-- PAGOS PENDIENTES -->
+        <div class="tarjeta-detalle">
+            <h2>Pagos pendientes</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Parking</th>
+                        <th>Check In</th>
+                        <th>Check Out</th>
+                        <th>Monto</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaPendientes">
+                    <tr><td colspan="5">Cargando...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+    </main>
+
+    <script type="module" src="../js/estadisticas.js"></script>
+    <script type="module" src="../js/navbar-loader.js"></script>
+
+</body>
+
+</html>

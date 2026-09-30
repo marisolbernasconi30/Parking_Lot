@@ -1,4 +1,4 @@
-import { CLIENTES_URL, ReserveES_URL, PAGOS_URL } from './config.js';
+import { CLIENTES_URL, RESERVA_URL, PAGOS_URL , apiFetch} from './config.js';
 
 const parametros = new URLSearchParams(window.location.search);
 const idUser = parametros.get("id");
@@ -22,7 +22,7 @@ function mostrarToast(mensaje, tipo) {
 async function cargarCliente() {
 
     try {
-        const respuesta = await fetch(`${CLIENTES_URL}/${idUser}`);
+        const respuesta = await apiFetch(`${CLIENTES_URL}/${idUser}`);
 
         if (!respuesta.ok) {
             throw new Error("Error al obtener el cliente");
@@ -56,7 +56,7 @@ function editarCliente() {
         fechaBajaCliente: document.getElementById("fechaBajaCliente").value,
     };
 
-    fetch(`${CLIENTES_URL}/${idUser}`, {
+    apiFetch(`${CLIENTES_URL}/${idUser}`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json"
@@ -80,13 +80,13 @@ function editarCliente() {
 }
 
 // ---------------------------------------------
-// ReserveES DEL CLIENTE
+// Reserves DEL CLIENTE
 // ---------------------------------------------
-async function cargarReserveesFicha() {
+async function cargarReservesFicha() {
 
     try {
-        const respuesta = await fetch(`${RESERVA_URL}/cliente/${idUser}`);
-        if (!respuesta.ok) throw new Error("Error al obtener Reservees");
+        const respuesta = await apiFetch(`${RESERVA_URL}/cliente/${idUser}`);
+        if (!respuesta.ok) throw new Error("Error al obtener Reserves");
 
         const Reserves = await respuesta.json();
         const cuerpo = document.getElementById("fichaReserves");
@@ -103,7 +103,7 @@ async function cargarReserveesFicha() {
             VENCIDA: "badge-vencida"
         };
 
-        Reservees.forEach(Reserve => {
+        Reserves.forEach(Reserve => {
 
             const fila = document.createElement("tr");
 
@@ -128,11 +128,11 @@ async function cargarReserveesFicha() {
 
     } catch (error) {
         console.error(error);
-        mostrarToast("No se pudieron obtener las Reservees", "error");
+        mostrarToast("No se pudieron obtener las Reserves", "error");
     }
 }
 
-document.getElementById("fichaReservees").addEventListener("click", async (event) => {
+document.getElementById("fichaReserves").addEventListener("click", async (event) => {
 
     // VER HISTORIAL DE PAGOS
     if (event.target.classList.contains("btn-ver-pagos")) {
@@ -140,7 +140,7 @@ document.getElementById("fichaReservees").addEventListener("click", async (event
         const ReserveId = event.target.dataset.id;
 
         try {
-            const respuesta = await fetch(`${PAGOS_URL}/Reserve/${ReserveId}`);
+            const respuesta = await apiFetch(`${PAGOS_URL}/Reserve/${ReserveId}`);
             if (!respuesta.ok) throw new Error("Error al obtener pagos");
 
             const pagos = await respuesta.json();
@@ -195,7 +195,7 @@ document.getElementById("btnConfirmarPagoFicha").addEventListener("click", async
     };
 
     try {
-        const respuesta = await fetch(PAGOS_URL, {
+        const respuesta = await apiFetch(PAGOS_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(pago)
@@ -209,7 +209,7 @@ document.getElementById("btnConfirmarPagoFicha").addEventListener("click", async
 
         mostrarToast("Pago registrado correctamente", "exito");
         document.getElementById("fichaFormPago").style.display = "none";
-        cargarReserveesFicha();
+        cargarReservesFicha();
 
     } catch (error) {
         console.error(error);
@@ -224,4 +224,4 @@ document.getElementById("btnConfirmarPagoFicha").addEventListener("click", async
 document.getElementById("btnGuardar").addEventListener("click", editarCliente);
 
 cargarCliente();
-cargarReserveesFicha();
+cargarReservesFicha();

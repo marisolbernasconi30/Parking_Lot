@@ -1,4 +1,4 @@
-import { CLIENTES_URL } from "./config.js";
+import { CLIENTES_URL , apiFetch} from "./config.js";
 
 const form = document.querySelector("form");
 const vehiclePlateInput = document.getElementById("vehiclePlate");
@@ -17,7 +17,7 @@ form.addEventListener("submit", async function (event) {
     try {
 
         // 1. Buscar el cliente por vehiclePlate
-        const respuestaCliente = await fetch(
+        const respuestaCliente = await apiFetch(
             `${CLIENTES_URL}/vehiclePlate/${vehiclePlate}`
         );
 
@@ -38,7 +38,7 @@ form.addEventListener("submit", async function (event) {
         }
 
         // 3. Dar de baja al cliente
-        const respuestaBaja = await fetch(
+        const respuestaBaja = await apiFetch(
             `${CLIENTES_URL}/${cliente.idUser}/baja`,
             {
                 method: "PUT"

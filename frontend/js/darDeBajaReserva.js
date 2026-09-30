@@ -1,16 +1,16 @@
-import { CLIENTES_URL, ReserveES_URL } from "./config.js";
+import { CLIENTES_URL, RESERVA_URL , apiFetch} from "./config.js";
 
 const formBuscar = document.getElementById("formBuscar");
 const vehiclePlateInput = document.getElementById("vehiclePlate");
 
 const datosUsuario = document.getElementById("datosUsuario");
-const contenedorReservees = document.getElementById("contenedorReservees");
+const contenedorReserves = document.getElementById("contenedorReserves");
 
 const nombreUsuario = document.getElementById("nombreUsuario");
 const apellidoUsuario = document.getElementById("apellidoUsuario");
 const vehiclePlateUsuario = document.getElementById("vehiclePlateUsuario");
 
-const tablaReservees = document.getElementById("tablaReservees");
+const tablaReserves = document.getElementById("tablaReserves");
 
 let clienteActual = null;
 
@@ -30,7 +30,7 @@ formBuscar.addEventListener("submit", async function (event) {
     try {
 
         // Buscar cliente por vehiclePlate
-        const respuestaCliente = await fetch(
+        const respuestaCliente = await apiFetch(
             `${CLIENTES_URL}/vehiclePlate/${vehiclePlate}`
         );
 
@@ -49,67 +49,67 @@ formBuscar.addEventListener("submit", async function (event) {
 
         datosUsuario.style.display = "block";
 
-        // Buscar Reservees
-        await cargarReservees(cliente.id);
+        // Buscar Reserves
+        await cargarReserves(cliente.id);
 
     } catch (error) {
 
         console.error(error);
 
         datosUsuario.style.display = "none";
-        contenedorReservees.style.display = "none";
+        contenedorReserves.style.display = "none";
 
         alert("No se encontró ningún usuario con ese vehiclePlate.");
     }
 });
 
 
-// CARGAR ReserveES DEL USUARIO
-async function cargarReservees(clienteId) {
+// CARGAR Reserves DEL USUARIO
+async function cargarReserves(clienteId) {
 
     try {
 
-        const respuesta = await fetch(
-            `${ReserveES_URL}/cliente/${clienteId}`
+        const respuesta = await apiFetch(
+            `${RESERVA_URL}/cliente/${clienteId}`
         );
 
         if (!respuesta.ok) {
-            throw new Error("Error al obtener las Reservees");
+            throw new Error("Error al obtener las Reserves");
         }
 
-        const Reservees = await respuesta.json();
+        const Reserves = await respuesta.json();
 
-        mostrarReservees(Reservees);
+        mostrarReserves(Reserves);
 
     } catch (error) {
 
         console.error(error);
-        alert("No se pudieron obtener las Reservees.");
+        alert("No se pudieron obtener las Reserves.");
     }
 }
 
 
-// MOSTRAR ReserveES
-function mostrarReservees(Reservees) {
+// MOSTRAR Reserves
+function mostrarReserves(Reserves) {
 
-    tablaReservees.innerHTML = "";
+    tablaReserves.innerHTML = "";
 
-    if (Reservees.length === 0) {
+    if (Reserves.length === 0) {
 
-        tablaReservees.innerHTML = `
+        tablaReserves.innerHTML = `
             <tr>
                 <td colspan="5">
-                    El usuario no tiene Reservees.
+                    El usuario no tiene Reserves.
                 </td>
             </tr>
         `;
 
-        contenedorReservees.style.display = "block";
+        contenedorReserves.style.display = "block";
 
         return;
     }
 
-    Reservees.forEach(Reserve => {
+    Reserves.forEach(Reserve => {
 
         const fila = document.createElement("tr");
 
@@ -137,9 +137,9 @@ function mostrarReservees(Reservees) {
             </td>
         `;
 
-        tablaReservees.appendChild(fila);
+        tablaReserves.appendChild(fila);
     });
-    contenedorReservees.style.display = "block";
+    contenedorReserves.style.display = "block";
 }
 
 
@@ -156,8 +156,8 @@ async function darDeBajaReserve(id) {
 
     try {
 
-        const respuesta = await fetch(
-            `${ReserveES_URL}/${id}/cancelar`,
+        const respuesta = await apiFetch(
+            `${RESERVA_URL}/${id}/cancelar`,
             {
                 method: "PUT"
             }
@@ -170,8 +170,8 @@ async function darDeBajaReserve(id) {
         }
 
         alert("Reserva dada de baja correctamente.");
-        // Volver a cargar las Reservees
-        await cargarReservees(clienteActual.id);
+        // Volver a cargar las Reserves
+        await cargarReserves(clienteActual.id);
 
     } catch (error) {
 

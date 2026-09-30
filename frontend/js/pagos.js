@@ -1,4 +1,4 @@
-import { PAGOS_URL, CLIENTES_URL, ReserveES_URL } from './config.js';
+import { PAGOS_URL, CLIENTES_URL, RESERVA_URL ,apiFetch } from './config.js';
 
 // VARIABLES
 
@@ -8,8 +8,8 @@ let ReserveSeleccionada = null;
 // ELEMENTOS
 const vehiclePlateInput = document.getElementById("vehiclePlate");
 const btnBuscar = document.getElementById("btnBuscar");
-const tablaReservees = document.getElementById("tablaReservees");
-const contenedorReservees = document.getElementById("contenedorReservees");
+const tablaReserves = document.getElementById("tablaReserva");
+const contenedorReserves = document.getElementById("contenedorReserva");
 const datosCliente = document.getElementById("datosCliente");
 const datosPago = document.getElementById("datosPago");
 const btnRegistrarPago = document.getElementById("btnRegistrarPago");
@@ -27,7 +27,7 @@ async function buscarCliente() {
 
     try {
         console.log("Buscando cliente con vehiclePlate:", vehiclePlate);
-        const response = await fetch(
+        const response = await apiFetch(
             `${CLIENTES_URL}/vehiclePlate/${vehiclePlate}`
         );
         if (!response.ok) {
@@ -42,8 +42,8 @@ async function buscarCliente() {
         document.getElementById("apellidoCliente").textContent = cliente.apellido;
         document.getElementById("vehiclePlate").textContent = cliente.vehiclePlate;
         datosCliente.style.display = "block";
-        // Buscamos sus Reservees
-        await cargarReservees(cliente.id); //aca hay un problema 
+        // Buscamos sus Reserves
+        await cargarReserves(cliente.idUser); //aca hay un problema 
     } catch (error) {
         console.error(error);
         alert("No se encontró ningún usuario con ese vehiclePlate");
@@ -51,17 +51,17 @@ async function buscarCliente() {
 
 }
 
-// CARGAR ReserveES
+// CARGAR Reserves
 
-async function cargarReservees(clienteId) {
+async function cargarReserves(clienteId) {
     try {
-        const response = await fetch(`${ReserveES_URL}/cliente/${clienteId}`);
-        if (!response.ok) throw new Error("Error al obtener las Reservees");
-        const Reservees = await response.json();
-        mostrarReservees(Reservees); // ya no hace falta "ReserveesConPago"
+        const response = await apiFetch(`${RESERVA_URL}/cliente/${clienteId}`);
+        if (!response.ok) throw new Error("Error al obtener las Reserves");
+        const Reserves = await response.json();
+        mostrarReserves(Reserves); // ya no hace falta "ReservesConPago"
     } catch (error) {
         console.error(error);
-        alert("No se pudieron obtener las Reservees");
+        alert("No se pudieron obtener las Reserves");
     }
 }
 
@@ -77,14 +77,14 @@ const clasesBadge = {
     VENCIDA: "badge-vencida"
 };
 
-// MOSTRAR ReserveES
+// MOSTRAR Reserves
 
-function mostrarReservees(Reservees) {
-    tablaReservees.innerHTML = "";
+function mostrarReserves(Reserves) {
+    tablaReserves.innerHTML = "";
 
-    if (Reservees.length === 0) {
-        tablaReservees.innerHTML = `<tr><td colspan="5">El usuario no tiene Reservees.</td></tr>`;
-        contenedorReservees.style.display = "block";
+    if (Reserves.length === 0) {
+        tablaReserves.innerHTML = `<tr><td colspan="5">El usuario no tiene Reserves.</td></tr>`;
+        contenedorReserves.style.display = "block";
         return;
     }
 
@@ -100,7 +100,7 @@ function mostrarReservees(Reservees) {
         VENCIDA: "badge-vencida"
     };
 
-    Reservees.forEach(Reserve => {
+    Reserves.forEach(Reserve => {
         const fila = document.createElement("tr");
 
         const estado = `
@@ -121,10 +121,10 @@ function mostrarReservees(Reservees) {
             <td>${estado}</td>
             <td>${boton}</td>
         `;
-        tablaReservees.appendChild(fila);
+        tablaReserves.appendChild(fila);
     });
 
-    contenedorReservees.style.display = "block";
+    contenedorReserves.style.display = "block";
 }
 
 function fechaLocal(fechaString) {
@@ -140,7 +140,7 @@ function fechaLocal(fechaString) {
 
 // SELECCIONAR Reserva
 
-tablaReservees.addEventListener(
+tablaReserves.addEventListener(
     "click",
     function (event) {
 
@@ -240,7 +240,7 @@ async function registrarPago() {
     // POST
 
     try {
-        const response = await fetch(PAGOS_URL, {
+        const response = await apiFetch(PAGOS_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(pago)
@@ -255,9 +255,9 @@ async function registrarPago() {
         console.log("Pago registrado:", data);
         alert("Pago registrado correctamente");
         limpiarPago();
-        // recargar Reservees para reflejar el nuevo estado
+        // recargar Reserves para reflejar el nuevo estado
         if (clienteActual) {
-            await cargarReservees(clienteActual.id);
+            await cargarReserves(clienteActual.id);
         }
     } catch (error) {
         console.error("Error:", error);

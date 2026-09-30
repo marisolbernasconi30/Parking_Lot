@@ -1,4 +1,4 @@
-import { AUTH_URL } from './config.js';
+import { AUTH_URL , apiFetch} from './config.js';
 
 document.getElementById("btnEnviar").addEventListener("click", async () => {
 
@@ -11,7 +11,7 @@ document.getElementById("btnEnviar").addEventListener("click", async () => {
     }
 
     try {
-        const respuesta = await fetch(`${AUTH_URL}/forgot-password`, {
+        const respuesta = await apiFetch(`${AUTH_URL}/forgot-password`, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ email })

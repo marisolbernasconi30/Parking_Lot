@@ -1,4 +1,4 @@
-import { RESERVA_URL } from './config.js';
+import { RESERVA_URL , apiFetch } from './config.js';
 
 let paginaActual = 0;
 const cantidadPorPagina = 10;
@@ -19,7 +19,7 @@ async function cargarReserves() {
 
     try {
 
-        const respuesta = await fetch(url);
+        const respuesta = await apiFetch(url);
 
         if (!respuesta.ok) {
             throw new Error("Error al obtener las Reservas");
@@ -150,7 +150,7 @@ const btnAlDia = document.getElementById("btnAlDia");
 
 async function cargarVencidas() {
     try {
-        const respuesta = await fetch(
+        const respuesta = await apiFetch(
             `${RESERVA_URL}/vencidas`
         );
         if (!respuesta.ok) {
@@ -166,7 +166,7 @@ async function cargarVencidas() {
 async function cargarPorVencer() {
 
     try {
-        const respuesta = await fetch(
+        const respuesta = await apiFetch(
             `${RESERVA_URL}/por-vencer`
         );
         if (!respuesta.ok) {
@@ -182,7 +182,7 @@ async function cargarPorVencer() {
 async function cargarAlDia() {
 
     try {
-        const respuesta = await fetch(
+        const respuesta = await apiFetch(
             `${RESERVA_URL}/al-dia`
         );
         if (!respuesta.ok) {

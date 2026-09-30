@@ -1,4 +1,4 @@
-import { CLIENTES_URL } from './config.js';
+import { CLIENTES_URL , apiFetch} from './config.js';
 
 const url = CLIENTES_URL;
 
@@ -8,7 +8,7 @@ function listarClientes() {
     console.log("1. Ejecutando listarClientes()");
     console.log("2. URL:", CLIENTES_URL);
 
-    fetch(CLIENTES_URL)
+    apiFetch(CLIENTES_URL)
         .then(response => {
 
             console.log("3. Respuesta recibida:", response);
@@ -40,7 +40,7 @@ function listarClientes() {
                         <td>${usuario.phone}</td>
                         <td>${usuario.vehiclePlate}</td>
                         <td>
-                            <button class="btn-editar" data-id="${usuario.id}">
+                            <button class="btn-editar" data-id="${usuario.idUser}">
                                 Editar
                             </button>
                         </td>
@@ -57,7 +57,7 @@ function listarClientes() {
 // Obtener clientes inactivos   
 function listarClientesInactivos() {
 
-    fetch(url + "/baja")
+    apiFetch(url + "/baja")
         .then(response => response.json())
         .then(usuarios => {
 
@@ -76,7 +76,7 @@ function listarClientesInactivos() {
                                 <td>${usuario.phone}</td>
                                 <td>${usuario.vehiclePlate}</td>
                                 <td>
-                                    <button class="btn-editar" data-id="${usuario.id}">
+                                    <button class="btn-editar" data-id="${usuario.idUser}">
                                         Editar
                                     </button>
                                 </td>   
@@ -109,7 +109,7 @@ function crearCliente() {
 
     console.log("Voy a enviar:", cliente);
 
-    fetch(url, {
+    apiFetch(url, {
         method: "POST",
         headers: {
             "Content-Type": "application/json"
