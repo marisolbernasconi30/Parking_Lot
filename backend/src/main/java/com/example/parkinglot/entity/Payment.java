@@ -1,15 +1,12 @@
 package com.example.parkinglot.entity;
 
-
-
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "payment")
 
 public class Payment {
-    
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_payment")
@@ -18,28 +15,18 @@ public class Payment {
     @Column(name = "is_paid")
     private boolean isPaid = false;
 
-     
     @OneToOne
-    //@Column(name = "reserve_id_reserve") lo comentamos porque no compilaba, me mostraba el error: 
-    /*
-    ERROR 7076 --- [parkinglot] [           main] o.s.boot.SpringApplication               : Application run failed
-    org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' 
-    defined in class path resource [org/springframework/boot/hibernate/autoconfigure/HibernateJpaConfiguration.class]: 
-    Property 'com.example.parkinglot.entity.Payment.reserve' is a '@OneToOne' association and may not use '@Column' 
-    to specify column mappings (use '@PrimaryKeyJoinColumn' instead)
-    */
-    @PrimaryKeyJoinColumn(name = "reserve_id_reserve") // aca pruebo hacerle caso
+    @JoinColumn(name = "reserve_id_reserve", unique = true)
     private Reserve reserve;
 
+    public Payment() {
+    }
 
-    public Payment(){}
-
-    public Payment(Long idPayment, double cost ,boolean isPaid ){
+    public Payment(Long idPayment, double cost, boolean isPaid) {
         this.idPayment = idPayment;
         this.cost = cost;
         this.isPaid = isPaid;
     }
-
 
     public Long getIdPayment() {
         return idPayment;
@@ -73,5 +60,4 @@ public class Payment {
         this.reserve = reserve;
     }
 
-   
 }

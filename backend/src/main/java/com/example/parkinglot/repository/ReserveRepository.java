@@ -23,12 +23,28 @@ public interface ReserveRepository extends JpaRepository<Reserve, Long> {
                         @Param("checkIn") LocalDateTime checkIn,
                         @Param("checkOut") LocalDateTime checkOut);
 
+        // aunque sean en parkings distintos.
+        @Query("""
+                        SELECT COUNT(r) > 0
+                        FROM Reserve r
+                        WHERE r.user.idUser = :idUser
+                        AND r.isActive = true
+                        AND r.checkIn < :checkOut
+                        AND r.checkOut > :checkIn
+                        """)
+        boolean existsOverlappingReservationForUser(
+                        @Param("idUser") Long idUser,
+                        @Param("checkIn") LocalDateTime checkIn,
+                        @Param("checkOut") LocalDateTime checkOut);
+
         Optional<Reserve> findByParking_IdParking(Long idParking);
 
         List<Reserve> findByIsActiveTrue();
 
-        List<Reserve> findByUser_IdUser(Long idUser);
+        List<Reserve> findByIsActiveFalse();
 
         @Query("SELECT r FROM Reserve r WHERE r.isActive = true AND r.checkIn <= :ahora AND r.checkOut >= :ahora ORDER BY r.checkOut ASC")
         List<Reserve> findOcupadosAhora(@Param("ahora") LocalDateTime ahora);
+
+        List<Reserve> findByUser_IdUser(Long idUser);
 }

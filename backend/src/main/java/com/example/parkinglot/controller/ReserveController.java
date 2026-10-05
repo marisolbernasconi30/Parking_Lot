@@ -1,75 +1,72 @@
 package com.example.parkinglot.controller;
-
-import org.springframework.web.bind.annotation.*;
-import com.example.parkinglot.entity.Reserve;
-import com.example.parkinglot.dto.ReserveDTO;
-import com.example.parkinglot.service.ReserveService;
+ 
 import java.util.List;
-
+ 
+import org.springframework.web.bind.annotation.*;
+ 
+import com.example.parkinglot.dto.ReserveDTO;
+import com.example.parkinglot.dto.ReserveResumenDTO;
+import com.example.parkinglot.entity.Reserve;
+import com.example.parkinglot.service.ReserveService;
+ 
 @RestController
 @RequestMapping("/reserve")
-
 public class ReserveController {
-
+ 
     private final ReserveService reserveService;
-
-    // armamos el contructor
-
+ 
     public ReserveController(ReserveService reserveService) {
         this.reserveService = reserveService;
     }
-
-    // armamos los endpoints
-
-    // create a reserve
-
+ 
     @PostMapping("/createReserve")
     public ReserveDTO createReserve(@RequestBody ReserveDTO reserveDTO) {
         return reserveService.create(reserveDTO);
     }
-
-    // read all reserves
-
+ 
     @GetMapping("/allReserve")
     public List<Reserve> listReserve() {
         return reserveService.listAllReserve();
-
     }
-
-    // read a reserve by id reserve
-
-    @GetMapping("/readId/{idReserve}") // chequear si me da error
+ 
+    @GetMapping("/readId/{idReserve}")
     public Reserve getReserveId(@PathVariable Long idReserve) {
         return reserveService.getReserveById(idReserve);
     }
-
-    // read a reserve by parking id
-    @GetMapping("/readParkingId/{idParking}") // este me da error
+ 
+    @GetMapping("/readParkingId/{idParking}")
     public Reserve getParkingId(@PathVariable Long idParking) {
         return reserveService.getParkingById(idParking);
     }
-
-    // update a reserve
-
+ 
     @PutMapping("/updateReserve/{idReserve}")
     public Reserve updateTheReserve(@PathVariable Long idReserve, @RequestBody Reserve reserve) {
         return reserveService.update(idReserve, reserve);
     }
-
-    // delete a reserve
-    /*
-     * THINGS THAT I CAN DO BETTER:
-     * - LOGICAL DELETE METHOD, check if it work
-     */
-
-    @DeleteMapping("/delete/{idReserve}") // me devuelve un 200, pero me parece IsActive true
+ 
+    @DeleteMapping("/delete/{idReserve}")
     public boolean deleteTheReserve(@PathVariable Long idReserve) {
         return reserveService.deleteReserve(idReserve);
     }
-
-    @GetMapping("/cliente/{idUser}")
-    public List<Reserve> getReservesByCliente(@PathVariable Long idUser) {
-        return reserveService.getReservesByUser(idUser);
+ 
+    // NUEVO: usado por Reservas.html — todas las reservas vigentes,
+    // con estado (PENDIENTE/ACTIVA/VENCIDA) y si están pagadas.
+    @GetMapping("/resumen")
+    public List<ReserveResumenDTO> resumen() {
+        return reserveService.getResumen();
     }
-
+ 
+    // Reemplaza al endpoint viejo: ahora devuelve el resumen, no la entidad cruda.
+    // Lo usa NuevoPago.html para listar las reservas de un cliente.
+    @GetMapping("/cliente/{idUser}")
+    public List<ReserveResumenDTO> porCliente(@PathVariable Long idUser) {
+        return reserveService.getResumenPorCliente(idUser);
+    }
+ 
+    // NUEVO: usado por el botón "Inactivas" en Reservas.html
+    @GetMapping("/resumen/canceladas")
+    public List<ReserveResumenDTO> resumenCanceladas() {
+        return reserveService.getResumenCanceladas();
+    }
 }
+ 

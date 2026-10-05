@@ -34,13 +34,14 @@ public PaymentDTO create(PaymentDTO paymentDTO) {
     Reserve reserve = reserveRepository.findById(paymentDTO.getIdReserve())
             .orElseThrow(() -> new RuntimeException("Reserve not found"));
 
-    Payment payment = new Payment();
+    if (paymentRepository.findByReserve_IdReserve(reserve.getIdReserve()).isPresent()) {
+        throw new RuntimeException("Ya existe un pago registrado para esta reserva");
+    }
 
+    Payment payment = new Payment();
     payment.setReserve(reserve);
-    payment.setCost(calculateCostParking(
-            reserve.getCheckIn(),
-            reserve.getCheckOut()));
-    payment.setPaid(false);
+    payment.setCost(calculateCostParking(reserve.getCheckIn(), reserve.getCheckOut()));
+    payment.setPaid(true);
 
     paymentRepository.save(payment);
 
