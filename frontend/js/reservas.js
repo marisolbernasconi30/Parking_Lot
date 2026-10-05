@@ -1,210 +1,173 @@
-import { RESERVA_URL , apiFetch } from './config.js';
-
+import { RESERVA_URL, apiFetch, protegerPagina } from './config.js';
+ 
+protegerPagina();
+ 
+const formatoMoneda = new Intl.NumberFormat("es-AR", {
+    style: "currency",
+    currency: "ARS"
+});
+ 
+let todasLasReservas = [];
+let filtroActual = "ACTIVA"; // "ACTIVA" | "VENCIDA" | "POR_VENCER"
+ 
 let paginaActual = 0;
 const cantidadPorPagina = 10;
-let totalPaginas = 0;
-
-let estadoActual = "activas";
-let modoListado = "paginado"; //VER ESTA LINEA
-
-async function cargarReserves() {
-
-    let url;
-
-    if (estadoActual === "inactivas") {
-        url = `${RESERVA_URL}/inactivas?page=${paginaActual}&size=${cantidadPorPagina}`;
-    } else {
-        url = `${RESERVA_URL}?page=${paginaActual}&size=${cantidadPorPagina}`;
-    }
-
+let totalPaginas = 1;
+ 
+const UNA_HORA_EN_MS = 60 * 60 * 1000;
+ 
+function formatearFecha(fechaISO) {
+    if (!fechaISO) return "-";
+    const fecha = new Date(fechaISO);
+    return fecha.toLocaleString("es-AR", {
+        day: "2-digit",
+        month: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+ 
+const etiquetasEstado = {
+    PENDIENTE: "Pendiente",
+    ACTIVA: "Activa",
+    VENCIDA: "Vencida"
+};
+ 
+const clasesEstado = {
+    PENDIENTE: "badge-por-vencer",
+    ACTIVA: "badge-al-dia",
+    VENCIDA: "badge-vencida"
+};
+ 
+// ---------- TRAER TODAS LAS RESERVAS VIGENTES (no canceladas) ----------
+async function cargarReservas() {
+    const cuerpo = document.getElementById("cuerpoTablaReserva");
+    cuerpo.innerHTML = `<tr><td colspan="7">Cargando...</td></tr>`;
+ 
     try {
-
-        const respuesta = await apiFetch(url);
-
-        if (!respuesta.ok) {
-            throw new Error("Error al obtener las Reservas");
-        }
-
-        const datos = await respuesta.json();
-        totalPaginas = datos.totalPages;
-        mostrarReserves(datos.content);
-        actualizarBotones();
-
+        const respuesta = await apiFetch(`${RESERVA_URL}/resumen`);
+        if (!respuesta.ok) throw new Error("Error al obtener las reservas");
+ 
+        todasLasReservas = await respuesta.json();
+        paginaActual = 0;
+        mostrarPagina();
     } catch (error) {
-
         console.error(error);
-
+        cuerpo.innerHTML = `<tr><td colspan="7">No se pudieron cargar las reservas.</td></tr>`;
     }
 }
-
-// BOTÓN ACTIVAS
-document.getElementById("btnActivas").addEventListener("click", () => {
-
-    estadoActual = "activas";
-    paginaActual = 0;
-    cargarReserves();
-
-});
-
-// BOTÓN INACTIVAS
-
-document.getElementById("btnInactivas").addEventListener("click", () => {
-    estadoActual = "inactivas";
-    paginaActual = 0;
-    cargarReserves();
-});
-
-// SIGUIENTE
-
-document.getElementById("siguiente").addEventListener("click", () => {
-
-    if (paginaActual < totalPaginas - 1) {
-        paginaActual++;
-        cargarReserves();
+ 
+// ---------- FILTRAR ----------
+function obtenerFiltradas() {
+    const ahora = new Date();
+ 
+    if (filtroActual === "ACTIVA") {
+        return todasLasReservas.filter(r => r.estado === "ACTIVA");
     }
-});
-
-// ANTERIOR
-
-document.getElementById("anterior").addEventListener("click", () => {
-
-    if (paginaActual > 0) {
-        paginaActual--;
-        cargarReserves();
+ 
+    if (filtroActual === "VENCIDA") {
+        return todasLasReservas.filter(r => r.estado === "VENCIDA");
     }
-});
-
-// MOSTRAR RESERVAS
-
-function mostrarReserves(Reserves) {
-
-    const cuerpo = document.getElementById("cuerpoTablaReserves");
-    cuerpo.innerHTML = "";
-    if (Reserves.length === 0) {
-        cuerpo.innerHTML = `
-            <tr>
-                <td colspan="8">
-                    No hay Reservas para mostrar.
-                </td>
-            </tr>
-        `;
+ 
+    if (filtroActual === "POR_VENCER") {
+        return todasLasReservas.filter(r => {
+            if (r.estado !== "ACTIVA") return false;
+            const checkOut = new Date(r.checkOut);
+            return (checkOut - ahora) <= UNA_HORA_EN_MS;
+        });
+    }
+ 
+    return todasLasReservas;
+}
+ 
+function mostrarPagina() {
+    const filtradas = obtenerFiltradas();
+ 
+    totalPaginas = Math.max(1, Math.ceil(filtradas.length / cantidadPorPagina));
+    if (paginaActual >= totalPaginas) paginaActual = totalPaginas - 1;
+ 
+    const inicio = paginaActual * cantidadPorPagina;
+    const pagina = filtradas.slice(inicio, inicio + cantidadPorPagina);
+ 
+    renderizarTabla(pagina);
+    actualizarBotonesPaginacion();
+}
+ 
+function renderizarTabla(reservas) {
+    const cuerpo = document.getElementById("cuerpoTablaReserva");
+ 
+    if (reservas.length === 0) {
+        cuerpo.innerHTML = `<tr><td colspan="7">No hay reservas para mostrar.</td></tr>`;
         return;
     }
-
-    Reserves.forEach(Reserve => {
-
-            const fila = document.createElement("tr");
-    const estado = Reserve.activa
-        ? "Activa"
-        : "Inactiva";
-
-    const etiquetasPago = {
-        AL_DIA: "Pagada",
-        POR_VENCER: "Por vencer",
-        VENCIDA: "Vencida"
-    };
-
-    const clasesBadge = {
-        AL_DIA: "badge-al-dia",
-        POR_VENCER: "badge-por-vencer",
-        VENCIDA: "badge-vencida"
-    };
-
-    const pago = `
-        <span class="badge-estado ${clasesBadge[Reserve.estadoPago]}">
-            ${etiquetasPago[Reserve.estadoPago]}
-        </span>
-    `;
+ 
+    cuerpo.innerHTML = "";
+    reservas.forEach(r => {
+        const fila = document.createElement("tr");
+ 
+        const estado = `
+            <span class="badge-estado ${clasesEstado[r.estado] ?? ""}">
+                ${etiquetasEstado[r.estado] ?? r.estado}
+            </span>
+        `;
+        const pago = r.pagada
+            ? `<span style="color: green;">Pagado</span>`
+            : `<span style="color: #c0392b;">Pendiente</span>`;
+ 
         fila.innerHTML = `
-            <td>${Reserve.name}</td>
-            <td>${Reserve.lastname}</td>
-            <td>${Reserve.phone}</td>
-            <td>${Reserve.vehiclePlate}</td>
-            <td>${Reserve.fechaAltaCliente}</td>
-            <td>${Reserve.fechaBajaCliente}</td>
+            <td>#${r.idParking}</td>
+            <td>${r.cliente}</td>
+            <td>${formatearFecha(r.checkIn)}</td>
+            <td>${formatearFecha(r.checkOut)}</td>
             <td>${estado}</td>
             <td>${pago}</td>
+            <td>${formatoMoneda.format(r.monto)}</td>
         `;
         cuerpo.appendChild(fila);
     });
 }
-
-// ACTUALIZAR PAGINACIÓN
-
-function actualizarBotones() {
-
+ 
+function actualizarBotonesPaginacion() {
     const botonAnterior = document.getElementById("anterior");
     const botonSiguiente = document.getElementById("siguiente");
-    botonAnterior.style.display = "inline-block";
-    botonSiguiente.style.display = "inline-block";
+    const textoPagina = document.getElementById("paginaActual");
+ 
     botonAnterior.disabled = paginaActual === 0;
     botonSiguiente.disabled = paginaActual >= totalPaginas - 1;
-    const textoPagina = document.getElementById("paginaActual");
-    textoPagina.style.display = "inline";
     textoPagina.textContent = `Página ${paginaActual + 1} de ${totalPaginas}`;
 }
-
-const btnVencidas = document.getElementById("btnVencidas");
-const btnPorVencer = document.getElementById("btnPorVencer");
-const btnAlDia = document.getElementById("btnAlDia");
-
-async function cargarVencidas() {
-    try {
-        const respuesta = await apiFetch(
-            `${RESERVA_URL}/vencidas`
-        );
-        if (!respuesta.ok) {
-            throw new Error("Error al obtener Reserves vencidas");
-        }
-        const Reserves = await respuesta.json();
-        mostrarReserves(Reserves);
-        ocultarPaginacion();
-    } catch (error) {
-        console.error(error);
+ 
+document.getElementById("anterior").addEventListener("click", () => {
+    if (paginaActual > 0) {
+        paginaActual--;
+        mostrarPagina();
     }
-}
-async function cargarPorVencer() {
-
-    try {
-        const respuesta = await apiFetch(
-            `${RESERVA_URL}/por-vencer`
-        );
-        if (!respuesta.ok) {
-            throw new Error("Error al obtener Reservas por vencer");
-        }
-        const Reserves = await respuesta.json();
-        mostrarReserves(Reserves);
-        ocultarPaginacion();
-    } catch (error) {
-        console.error(error);
+});
+ 
+document.getElementById("siguiente").addEventListener("click", () => {
+    if (paginaActual < totalPaginas - 1) {
+        paginaActual++;
+        mostrarPagina();
     }
-}
-async function cargarAlDia() {
-
-    try {
-        const respuesta = await apiFetch(
-            `${RESERVA_URL}/al-dia`
-        );
-        if (!respuesta.ok) {
-            throw new Error("Error al obtener Reservas al día");
-        }
-        const Reserves = await respuesta.json();
-        mostrarReserves(Reserves);
-        ocultarPaginacion();
-    } catch (error) {
-        console.error(error);
-    }
-}
-btnVencidas.addEventListener("click", () => { cargarVencidas(); });
-btnPorVencer.addEventListener("click", () => { cargarPorVencer(); });
-btnAlDia.addEventListener("click", () => { cargarAlDia(); });
-
-function ocultarPaginacion() {
-
-    document.getElementById("anterior").style.display = "none";
-    document.getElementById("siguiente").style.display = "none";
-    document.getElementById("paginaActual").style.display = "none";
-}
-
-// CARGAR PRIMERA PÁGINA
-cargarReserves();
+});
+ 
+document.getElementById("btnActivas").addEventListener("click", () => {
+    filtroActual = "ACTIVA";
+    paginaActual = 0;
+    mostrarPagina();
+});
+ 
+document.getElementById("btnInactivas").addEventListener("click", () => {
+    filtroActual = "VENCIDA";
+    paginaActual = 0;
+    mostrarPagina();
+});
+ 
+document.getElementById("btnPorVencer").addEventListener("click", () => {
+    filtroActual = "POR_VENCER";
+    paginaActual = 0;
+    mostrarPagina();
+});
+ 
+cargarReservas();
+ 

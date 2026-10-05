@@ -8,88 +8,72 @@
 <link rel="stylesheet" href="../css/styles.css">
 </head>
 <body>
-  
-  <!-- Aquí se inyectará el navbar -->
+ 
   <div id="navbar"></div>
-
+ 
 <main class="contenedor-reserva">
    <h1 id="tituloReserva">Reservas</h1>
-
-
-   <div class="botones-estado">
-
-    <button id="btnVencidas">
-        Vencidas
-    </button>
-
-    <button id="btnPorVencer">
-        Por vencer
-    </button>
-
-    <button id="btnAlDia">
-        Al día
-    </button>
-
-</div>
+ 
 <div class="filtros-reserva">
-
+ 
     <button id="btnActivas">
         Activas
     </button>
-
+ 
     <button id="btnInactivas">
         Inactivas
     </button>
-
+ 
+    <button id="btnPorVencer">
+        Por vencer (≤ 1hs)
+    </button>
+ 
 </div>
-
-
+ 
         <!-- Tabla -->
-
+ 
 <div class="tabla-contenedor">
-
+ 
     <table id="tablaReserva">
         <thead>
             <tr>
                     <th>Parking</th>
+                    <th>Cliente</th>
                     <th>Check In</th>
                     <th>Check Out</th>
                     <th>Estado</th>
-                    <th>Pagos</th>
-                    <th>Acción</th> //ver que hacia 
+                    <th>Pago</th>
+                    <th>Monto</th>
             </tr>
         </thead>
         <tbody id="cuerpoTablaReserva">
         </tbody>
-
+ 
     </table>
-
+ 
 </div>
-
+ 
  <!-- Paginación -->
         <div class="paginacion">
-
+ 
             <button id="anterior" type="button">
                 Anterior
             </button>
-
+ 
             <span id="paginaActual">
                 Página 1
             </span>
-
+ 
             <button id="siguiente" type="button">
                 Siguiente
             </button>
-
+ 
         </div>
-
+ 
     </main>
-
-  <!-- Navbar -->
+ 
 <script type="module" src="../js/navbar-loader.js"></script>
-
-  <!-- JavaScript -->
-  <script  type="module" src="../js/config.js"></script>
-  <script  type="module" src="../js/reservas.js"></script>
+<script  type="module" src="../js/config.js"></script>
+<script  type="module" src="../js/reservas.js"></script>
 </body>
 </html>

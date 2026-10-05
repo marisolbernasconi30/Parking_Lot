@@ -2,7 +2,7 @@ export const API_URL = "http://localhost:8080";
 
 export const CLIENTES_URL = `${API_URL}/clientes`;
 export const RESERVA_URL = `${API_URL}/reserve`;
-export const PAGOS_URL = `${API_URL}/pagos`;
+export const PAGOS_URL = `${API_URL}/payment`;
 export const PARKING_URL = `${API_URL}/parking`; 
 export const ESTADISTICAS_URL = `${API_URL}/estadisticas`;
 export const USUARIOS_URL = `${API_URL}/usuarios`;
