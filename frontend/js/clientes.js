@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
         tablaUsuarios.addEventListener("click", (event) => {
             if (event.target.classList.contains("btn-editar")) {
                 const id = event.target.dataset.id;
-                window.location.href = `EditarUsuario.html?id=${id}`;
+                window.location.href = `EditarCliente.html?id=${id}`;
             }
         });
     }

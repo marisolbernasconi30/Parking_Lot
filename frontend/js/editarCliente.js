@@ -89,7 +89,7 @@ async function cargarReservesFicha() {
         if (!respuesta.ok) throw new Error("Error al obtener Reserves");
 
         const Reserves = await respuesta.json();
-        const cuerpo = document.getElementById("fichaReserves");
+        const cuerpo = document.getElementById("fichaReserva");
         cuerpo.innerHTML = "";
 
         const etiquetasPago = {
@@ -132,7 +132,7 @@ async function cargarReservesFicha() {
     }
 }
 
-document.getElementById("fichaReserves").addEventListener("click", async (event) => {
+document.getElementById("fichaReserva").addEventListener("click", async (event) => {
 
     // VER HISTORIAL DE PAGOS
     if (event.target.classList.contains("btn-ver-pagos")) {

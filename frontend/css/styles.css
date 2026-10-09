@@ -1,116 +1,169 @@
 /* ============================================================
-   GLOBAL.CSS — Sistema de Gestión de Gimnasio
-   Paleta: #454040 / #605B51 / #D8D365 / #E6F082
+   GLOBAL.CSS — Parking_Lot
+   Paleta: navy #001A6E / azul #074799 / teal #009990 / celeste #78B8D0
+           amarillo #FFDC7F / crema #FFF0E4
+   Tipografía: Oswald (títulos) + Work Sans (cuerpo)
    ============================================================ */
-
+ 
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Work+Sans:wght@400;500;600;700&display=swap');
+ 
 :root {
-    --color-oscuro: #454040;
-    --color-medio: #605B51;
-    --color-acento: #D8D365;
-    --color-claro: #E6F082;
-
-    --color-peligro: #b33a3a;
-    --color-peligro-fondo: #f7e3e3;
-    --color-alerta: #c9932e;
-    --color-alerta-fondo: #faf1dd;
-    --color-exito-texto: #4d6b1f;
-    --color-exito-fondo: #eef7d8;
-
-    --texto-principal: var(--color-oscuro);
-    --texto-secundario: #7a7468;
-    --borde: #d9d4c8;
-    --fondo-pagina: #fbfaf6;
+    /* Base */
+    --navy: #001A6E;
+    --azul: #074799;
+    --teal: #009990;
+    --teal-oscuro: #007979;
+    --teal-brillante: #24B1B1;
+    --celeste: #78B8D0;
+    --amarillo: #FFDC7F;
+    --crema: #FFF0E4;
+    --durazno: #FFE0C5;
+    --menta: #E1FFBB;
+ 
+    /* Semántico */
+    --texto-principal: #16325B;
+    --texto-secundario: #4F6485;
+    --borde: #C9D9E6;
+    --fondo-pagina: var(--crema);
+    --fondo-tarjeta: #ffffff;
+ 
+    --peligro: #A23E36;
+    --peligro-fondo: #F7E2DF;
+    --exito-texto: #0C5F57;
+    --exito-fondo: var(--menta);
+    --alerta-texto: #7A5A14;
+    --alerta-fondo: var(--amarillo);
+ 
+    --radio: 6px;
+    --sombra: 0 1px 2px rgba(0, 26, 110, 0.08);
 }
-
+ 
 * {
     box-sizing: border-box;
 }
-
+ 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
+    font-family: 'Work Sans', Arial, sans-serif;
     background-color: var(--fondo-pagina);
     color: var(--texto-principal);
-    padding-top: 60px;
+    padding-top: 56px;
+    line-height: 1.5;
 }
-
+ 
 h1, h2, h3 {
-    color: var(--color-oscuro);
-    font-weight: 700;
+    font-family: 'Oswald', 'Work Sans', sans-serif;
+    color: var(--navy);
+    font-weight: 600;
+    letter-spacing: 0.01em;
 }
-
-h1 { font-size: 1.8em; margin-bottom: 4px; }
-h2 { font-size: 1.3em; margin-top: 28px; }
-
+ 
+h1 {
+    font-size: 1.9em;
+    margin: 0 0 4px 0;
+    border-left: 5px solid var(--amarillo);
+    padding-left: 14px;
+}
+ 
+h2 {
+    font-size: 1.2em;
+    margin-top: 28px;
+    margin-bottom: 10px;
+}
+ 
 a {
-    color: var(--color-medio);
+    color: var(--azul);
 }
-
+ 
+/* Foco visible accesible — anillo en amarillo, alto contraste sobre azul/navy */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--amarillo);
+    outline-offset: 2px;
+}
+ 
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+ 
 /* ============================================================
-   NAVBAR (horizontal, con submenús desplegables)
+   NAVBAR
    ============================================================ */
-
+ 
 .navbar {
     display: flex;
     justify-content: center;
-    background-color: var(--color-oscuro);
+    background-color: var(--navy);
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     z-index: 1000;
+    border-bottom: 3px solid var(--amarillo);
 }
-
+ 
 .navbar ul {
     list-style: none;
     margin: 0;
     padding: 0;
     display: flex;
 }
-
+ 
 .navbar li {
     position: relative;
 }
-
+ 
 .navbar a {
     display: block;
-    padding: 14px 20px;
+    padding: 13px 18px;
     color: #ffffff;
     text-decoration: none;
-    font-size: 0.95em;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.92em;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    border-bottom: 3px solid transparent;
 }
-
+ 
 .navbar a:hover {
-    background-color: var(--color-medio);
+    border-bottom-color: var(--amarillo);
+    background-color: #002a8f;
 }
-
+ 
 .navbar ul ul {
     display: none;
     position: absolute;
     top: 100%;
     left: 0;
-    background-color: var(--color-medio);
+    background-color: var(--azul);
     min-width: 190px;
     flex-direction: column;
 }
-
+ 
 .navbar ul ul li a {
     padding: 10px 16px;
+    border-bottom: none;
+    border-left: 3px solid transparent;
 }
-
+ 
 .navbar ul ul li a:hover {
-    background-color: #4f4a41;
+    border-left-color: var(--amarillo);
+    background-color: #0858bd;
 }
-
+ 
 .navbar li:hover > ul {
     display: flex;
 }
-
-/* Botón de cerrar sesión, destacado dentro del navbar */
+ 
 #btnCerrarSesion {
-    color: var(--color-claro);
+    color: var(--amarillo) !important;
 }
-
+ 
 @media (max-width: 768px) {
     .navbar {
         flex-direction: column;
@@ -128,87 +181,89 @@ a {
         min-width: 0;
     }
 }
-
+ 
 /* ============================================================
    FORMULARIOS
    ============================================================ */
-
+ 
 .formulario {
     max-width: 1000px;
     margin: 30px auto;
     padding: 0 20px;
 }
-
+ 
 fieldset {
     border: 1px solid var(--borde);
-    border-radius: 10px;
+    border-radius: var(--radio);
     padding: 18px 20px;
     margin-bottom: 16px;
-    background-color: #ffffff;
+    background-color: var(--fondo-tarjeta);
 }
-
+ 
 legend {
     padding: 0 8px;
-    font-weight: 700;
-    color: var(--color-oscuro);
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    color: var(--navy);
 }
-
+ 
 .campo {
     margin-bottom: 14px;
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
-
+ 
+/* Labels en formato normal, sin mayúsculas forzadas */
 .campo label {
-    font-size: 0.85em;
+    font-size: 0.88em;
     font-weight: 600;
     color: var(--texto-secundario);
-    text-transform: uppercase;
-    letter-spacing: 0.02em;
 }
-
+ 
+label {
+    font-size: 0.9em;
+}
+ 
 input[type="text"],
 input[type="date"],
+input[type="datetime-local"],
 input[type="number"],
 input[type="tel"],
 input[type="password"],
 select {
     padding: 9px 12px;
     border: 1px solid var(--borde);
-    border-radius: 8px;
+    border-radius: var(--radio);
     font-size: 0.95em;
+    font-family: 'Work Sans', sans-serif;
     background-color: #fff;
     color: var(--texto-principal);
 }
-
+ 
 input:focus,
 select:focus {
     outline: none;
-    border-color: var(--color-acento);
-    box-shadow: 0 0 0 3px rgba(216, 211, 101, 0.35);
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px rgba(0, 153, 144, 0.25);
 }
-
-label {
-    font-size: 0.9em;
-}
-
+ 
 /* ============================================================
    BOTONES
    ============================================================ */
-
+ 
 button {
-    font-family: inherit;
+    font-family: 'Work Sans', sans-serif;
     cursor: pointer;
     border: none;
-    border-radius: 8px;
+    border-radius: var(--radio);
     padding: 10px 18px;
     font-size: 0.9em;
     font-weight: 600;
-    transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    transition: background-color 0.15s ease;
 }
-
-/* Botón primario (acción principal: guardar, registrar, crear) */
+ 
+/* Primario: acción principal */
 button,
 .btn-matricular,
 #btnBuscar,
@@ -216,11 +271,12 @@ button,
 #btnGuardar,
 #btnConfirmarPagoFicha,
 #btnCrearUsuario,
+#btnCrearReserva,
 #btnLogin {
-    background-color: var(--color-acento);
-    color: var(--color-oscuro);
+    background-color: var(--azul);
+    color: #ffffff;
 }
-
+ 
 button:hover,
 .btn-matricular:hover,
 #btnBuscar:hover,
@@ -228,124 +284,119 @@ button:hover,
 #btnGuardar:hover,
 #btnConfirmarPagoFicha:hover,
 #btnCrearUsuario:hover,
+#btnCrearReserva:hover,
 #btnLogin:hover {
-    background-color: #c9c455;
+    background-color: #063b80;
 }
-
-/* Botón secundario (navegación, seleccionar, ver pagos) */
+ 
+/* Secundario: navegación, filtros, seleccionar */
 .btn-seleccionar,
 .btn-ver-pagos,
 .btn-editar,
 #btnActivos,
 #btnInactivos,
+#btnActivas,
+#btnInactivas,
+#btnPorVencer,
+#btnTodas,
+#btnPendientes,
 #anterior,
 #siguiente {
-    background-color: #efece0;
-    color: var(--color-oscuro);
-    border: 1px solid var(--borde);
+    background-color: #ffffff;
+    color: var(--azul);
+    border: 1px solid var(--celeste);
 }
-
+ 
 .btn-seleccionar:hover,
 .btn-ver-pagos:hover,
 .btn-editar:hover,
 #btnActivos:hover,
 #btnInactivos:hover,
+#btnActivas:hover,
+#btnInactivas:hover,
+#btnPorVencer:hover,
+#btnTodas:hover,
+#btnPendientes:hover,
 #anterior:hover:not(:disabled),
 #siguiente:hover:not(:disabled) {
-    background-color: var(--color-claro);
+    background-color: var(--celeste);
+    color: var(--navy);
 }
-
+ 
 button:disabled {
-    opacity: 0.45;
+    opacity: 0.4;
     cursor: not-allowed;
 }
-
-/* Botón de PELIGRO: cancelar, eliminar, dar de baja — visible a propósito */
+ 
+/* Peligro: cancelar, eliminar, dar de baja */
 .btn-peligro,
 .btn-baja-usuario,
 .btn-cancelar,
+.btn-dar-de-baja,
 #btnDarDeBaja,
 #btnCancelarReserva {
-    background-color: var(--color-peligro);
+    background-color: var(--peligro);
     color: #ffffff;
 }
-
+ 
 .btn-peligro:hover,
 .btn-baja-usuario:hover,
 .btn-cancelar:hover,
+.btn-dar-de-baja:hover,
 #btnDarDeBaja:hover,
 #btnCancelarReserva:hover {
-    background-color: #942e2e;
+    background-color: #7c2f29;
 }
-
-/* Botón de tipo de entrenamiento (Estadísticas) */
-.btn-tipo-entrenamiento {
-    display: inline-flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%;
-    background-color: #f7f6f0;
-    border: 1px solid var(--borde);
-    border-radius: 8px;
-    padding: 12px 16px;
-    font-size: 0.95em;
-    color: var(--texto-principal);
-}
-
-.btn-tipo-entrenamiento:hover {
-    background-color: var(--color-claro);
-    border-color: var(--color-acento);
-}
-
-.btn-tipo-entrenamiento .porcentaje {
-    font-weight: 700;
-    color: var(--color-medio);
-}
-
+ 
 /* ============================================================
    TABLAS
    ============================================================ */
-
+ 
 table {
     width: 100%;
     border-collapse: collapse;
-    background-color: #ffffff;
+    background-color: var(--fondo-tarjeta);
     border: 1px solid var(--borde);
-    border-radius: 10px;
+    border-radius: var(--radio);
     overflow: hidden;
 }
-
+ 
 thead {
-    background-color: var(--color-oscuro);
+    background-color: var(--navy);
 }
-
+ 
 th {
     color: #ffffff;
     text-align: left;
     padding: 10px 12px;
-    font-size: 0.8em;
-    text-transform: uppercase;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.78em;
+    font-weight: 500;
     letter-spacing: 0.03em;
 }
-
+ 
 td {
     padding: 10px 12px;
-    border-bottom: 1px solid #f0eee6;
+    border-bottom: 1px solid #ECE4DB;
     font-size: 0.92em;
 }
-
-tbody tr:hover {
-    background-color: var(--color-claro);
+ 
+tbody tr:nth-child(even) {
+    background-color: #FBF6EF;
 }
-
+ 
+tbody tr:hover {
+    background-color: var(--durazno);
+}
+ 
 tbody tr:last-child td {
     border-bottom: none;
 }
-
+ 
 /* ============================================================
-   BADGES DE ESTADO DE PAGO
+   BADGES DE ESTADO
    ============================================================ */
-
+ 
 .badge-estado {
     display: inline-block;
     padding: 3px 10px;
@@ -353,120 +404,281 @@ tbody tr:last-child td {
     font-size: 0.8em;
     font-weight: 700;
 }
-
+ 
 .badge-al-dia {
-    background-color: var(--color-exito-fondo);
-    color: var(--color-exito-texto);
+    background-color: var(--exito-fondo);
+    color: var(--exito-texto);
 }
-
+ 
 .badge-por-vencer {
-    background-color: var(--color-alerta-fondo);
-    color: var(--color-alerta);
+    background-color: var(--alerta-fondo);
+    color: var(--alerta-texto);
 }
-
+ 
 .badge-vencida {
-    background-color: var(--color-peligro-fondo);
-    color: var(--color-peligro);
+    background-color: var(--peligro-fondo);
+    color: var(--peligro);
 }
-
+ 
 /* ============================================================
-   TARJETAS DE MÉTRICAS (Estadísticas)
+   TARJETAS DE MÉTRICAS — estilo "ficha", barra lateral de color
    ============================================================ */
-
+ 
 .tarjetas-resumen {
     display: flex;
     flex-wrap: wrap;
     gap: 16px;
     margin: 20px 0;
 }
-
+ 
 .tarjeta {
-    background-color: #ffffff;
+    background-color: var(--fondo-tarjeta);
     border: 1px solid var(--borde);
-    border-radius: 12px;
-    padding: 18px 20px;
-    box-shadow: 0 1px 3px rgba(69, 64, 64, 0.08);
+    border-left: 5px solid var(--teal);
+    border-radius: var(--radio);
+    padding: 16px 20px;
+    box-shadow: var(--sombra);
     flex: 1 1 200px;
     min-width: 180px;
-    transition: box-shadow 0.15s ease;
 }
-
-.tarjeta:hover {
-    box-shadow: 0 3px 10px rgba(69, 64, 64, 0.15);
-}
-
+ 
+.tarjeta:nth-child(2) { border-left-color: var(--amarillo); }
+.tarjeta:nth-child(3) { border-left-color: var(--azul); }
+ 
 .tarjeta-numero {
     display: block;
+    font-family: 'Oswald', sans-serif;
     font-size: 2em;
-    font-weight: 700;
-    color: var(--color-oscuro);
+    font-weight: 600;
+    color: var(--navy);
     line-height: 1.1;
 }
-
+ 
 .tarjeta-etiqueta {
     display: block;
     margin-top: 4px;
     font-size: 0.85em;
     color: var(--texto-secundario);
 }
-
+ 
 .tarjeta-icono {
     display: inline-block;
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
     text-align: center;
-    line-height: 40px;
-    font-size: 1.2em;
+    line-height: 38px;
+    font-size: 1.1em;
     margin-bottom: 10px;
+    background-color: var(--crema);
 }
-
-.icono-acento { background-color: #f4f2d9; color: #7a763a; }
-.icono-claro  { background-color: var(--color-claro); color: #5c6b1f; }
-.icono-medio  { background-color: #e7e5df; color: var(--color-medio); }
-.icono-alerta { background-color: var(--color-peligro-fondo); color: var(--color-peligro); }
-
+ 
+.icono-verde  { background-color: var(--menta); }
+.icono-azul   { background-color: var(--celeste); }
+.icono-alerta { background-color: var(--amarillo); }
+ 
 .tarjeta-detalle {
-    background-color: #ffffff;
+    background-color: var(--fondo-tarjeta);
     border: 1px solid var(--borde);
-    border-radius: 12px;
+    border-radius: var(--radio);
     padding: 20px;
     margin-top: 16px;
 }
-
+ 
 .tarjeta-detalle h2 {
     margin-top: 0;
 }
-
+ 
 /* ============================================================
-   TOAST (notificaciones flotantes)
+   TOAST
    ============================================================ */
-
+ 
 .toast {
     position: fixed;
     top: 20px;
     left: 50%;
     transform: translateX(-50%) translateY(-20px);
     padding: 14px 24px;
-    border-radius: 8px;
+    border-radius: var(--radio);
     color: #ffffff;
-    font-weight: 700;
+    font-weight: 600;
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.3s ease, transform 0.3s ease;
     z-index: 2000;
 }
-
+ 
 .toast.mostrar {
     opacity: 1;
     transform: translateX(-50%) translateY(0);
 }
-
+ 
 .toast.exito {
-    background-color: #5c7a2b;
+    background-color: var(--teal-oscuro);
 }
-
+ 
 .toast.error {
-    background-color: var(--color-peligro);
+    background-color: var(--peligro);
 }
-
+ 
+/* ============================================================
+   CENTRADO DE PÁGINAS
+   ============================================================ */
+ 
+/* Título (h1) que está suelto en el body, fuera de <main> (CancelarReserva, NuevaReserva...):
+   lo alineamos con el mismo ancho del contenido, que va centrado. */
+body > h1 {
+    width: min(960px, calc(100% - 40px));
+    margin: 30px auto 0;
+}
+ 
+/* Reservas.html */
+.contenedor-reserva {
+    max-width: 1000px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+ 
+.filtros-reserva {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0;
+}
+ 
+.tabla-contenedor {
+    overflow-x: auto;
+}
+ 
+.paginacion {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin: 18px 0;
+}
+ 
+#paginaActual {
+    font-weight: 600;
+    color: var(--texto-secundario);
+}
+ 
+/* Para páginas de mensaje corto (Bienvenida): centra todo, vertical y horizontal.
+   Uso: <main class="pagina-centrada"> ... </main> */
+.pagina-centrada {
+    min-height: calc(100vh - 56px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0 20px;
+}
+ 
+.pagina-centrada h1 {
+    border-left: none;
+    padding-left: 0;
+}
+ 
+/* ============================================================
+   TODO CENTRADO (anula alineaciones a la izquierda de arriba)
+   ============================================================ */
+ 
+/* Títulos: texto centrado, con una barra amarilla corta debajo (en vez de la barra a la izquierda) */
+h1, h2, h3 {
+    text-align: center;
+}
+ 
+h1 {
+    border-left: none;
+    padding-left: 0;
+}
+ 
+h1::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 4px;
+    margin: 8px auto 0;
+    background-color: var(--amarillo);
+    border-radius: 2px;
+}
+ 
+.pagina-centrada h1::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+ 
+/* Contenedores principales */
+.formulario,
+.contenedor-reserva,
+.tarjeta-detalle,
+fieldset,
+section {
+    text-align: center;
+}
+ 
+legend {
+    margin-left: auto;
+    margin-right: auto;
+}
+ 
+/* Campos de formulario: label arriba, input centrado y con ancho acotado */
+.campo {
+    align-items: center;
+}
+ 
+.campo input,
+.campo select {
+    width: 100%;
+    max-width: 420px;
+    text-align: center;
+}
+ 
+input[type="text"],
+input[type="date"],
+input[type="datetime-local"],
+input[type="number"],
+input[type="tel"],
+input[type="password"],
+select {
+    text-align: center;
+}
+ 
+/* Radios y labels sueltos */
+fieldset label {
+    display: inline-block;
+    margin: 4px 10px;
+}
+ 
+/* Botones: los que quedan sueltos en un bloque se centran */
+.formulario > button,
+fieldset > button,
+form > button,
+section > button {
+    display: block;
+    margin: 12px auto;
+}
+ 
+/* Tablas: contenido centrado */
+th,
+td {
+    text-align: center;
+}
+ 
+/* Tarjetas de estadísticas */
+.tarjeta {
+    text-align: center;
+}
+ 
+.tarjeta-icono {
+    margin-left: auto;
+    margin-right: auto;
+}
+ 
+/* Textos sueltos de datos (Nombre: ..., Apellido: ...) */
+main p {
+    text-align: center;
+}
+ 

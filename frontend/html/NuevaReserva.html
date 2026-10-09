@@ -14,14 +14,61 @@
     <!-- Aquí se inyectará el navbar -->
     <div id="navbar"></div>
  
-    <h1>Nueva Reserva</h1>
- 
-    <!-- BUSCAR CLIENTE -->
+<main class="formulario">
+    <br>
+        <h2>Nueva Reserva</h2>
+        <form id="formBuscar">
+            <fieldset>
+                <legend>Buscar usuario</legend>
+                <div class="campo">
+                    <label for="vehiclePlate">PATENTE:</label>
+                    <input
+                        type="text"
+                        id="vehiclePlate"
+                        name="vehiclePlate"
+                    >
+                </div>
+                <button type="button" id="btnBuscar">Buscar</button>
+            </fieldset>
+
+</form>
+
+<!-- Datos del usuario -->
+        <div id="datosCliente" style="display:none;">
+
+            <h3>Datos del usuario</h3>
+
+            <p>
+                <strong>Nombre:</strong>
+                <span id="nombreCliente"></span>
+            </p>
+
+            <p>
+                <strong>Apellido:</strong>
+                <span id="apellidoCliente"></span>
+            </p>
+
+            <p>
+                <strong>Celular:</strong>
+                <span id="celularCliente"></span>
+            </p>
+            <p>
+                <strong>Estado:</strong>
+                <span id="estadoCliente"></span>
+            </p>
+            <p>
+                <strong>Patente:</strong>
+                <span id="vehiclePlateCliente"></span>
+            </p>
+        
+        </div>
+
+    <!-- BUSCAR CLIENTE 
     <label for="vehiclePlate">PATENTE:</label>
     <input type="text" id="vehiclePlate" placeholder="Ingrese PATENTE">
-    <button type="button" id="btnBuscar">Buscar</button>
+    <button type="button" id="btnBuscar">Buscar</button>-->
  
-    <!-- DATOS DEL CLIENTE -->
+    <!-- DATOS DEL CLIENTE 
     <div id="datosCliente" style="display:none;">
         <h2>Cliente</h2>
         <p>Nombre: <span id="nombreCliente"></span></p>
@@ -29,7 +76,7 @@
         <p>Celular: <span id="celularCliente"></span></p>
         <p>Estado: <span id="estadoCliente"></span></p>
         <p>Patente: <span id="vehiclePlateCliente"></span></p>
-    </div>
+    </div>-->
  
     <!-- FORMULARIO -->
     <div id="formularioReserve" style="display:none;">
@@ -55,6 +102,8 @@
         <button type="button" id="btnCrearReserva">Crear reserva</button>
     </div>
  
+    </main>
+
     <script type="module" src="../js/nuevaReserva.js"></script>
     <script type="module" src="../js/navbar-loader.js"></script>
  
