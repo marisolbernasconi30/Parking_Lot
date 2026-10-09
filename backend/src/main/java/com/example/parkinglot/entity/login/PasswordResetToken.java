@@ -9,7 +9,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
-import com.example.parkinglot.entity.login.Usuario;
+
 
 @Entity
 @Table(name = "password_reset_token")
